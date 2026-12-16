@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FX Pulse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --accent: #1a56db;
+      --text: #1a1a1a;
+      --muted: #5f6b7a;
+      --up: #0d9488;
+      --down: #dc2626;
+      --border: #e5e7eb;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; }
+    h1 {
+      font-size: 2rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .widget-price { font-size: 1.8rem; font-weight: 650; letter-spacing: -0.02em; }
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 1.5rem 0 0.4rem;
+      font-weight: 600;
+    }
+    canvas { max-height: 240px; }
+    .sub { max-height: 130px !important; }
+    .pair-block { margin-bottom: 3.5rem; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .form-check-input:checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h1>FX Pulse</h1>
+      <p class="text-muted">Currency pairs with technical analysis</p>
+    </div>
+
+    <div class="card mb-5">
+      <div class="card-body p-4">
+        <div class="section-title mt-0">Pairs</div>
+        <div id="pairSelector" class="d-flex flex-wrap gap-4"></div>
+        <div class="mt-4">
+          <button id="enableNotifs" class="btn btn-primary btn-sm">Enable Alerts</button>
+          <span class="text-muted ms-2 small" id="notifStatus"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="widgets" class="row g-4 mb-5"></div>
+    <div id="charts"></div>
+  </div>
+
+  <script>
+    const PAIRS = { "USD/EUR": 0.92, "USD/JPY": 150.0, "GBP/USD": 1.27, "USD/CHF": 0.88, "AUD/USD": 0.66, "USD/CAD": 1.36, "EUR/GBP": 0.85, "NZD/USD": 0.60 };
+    let selected = JSON.parse(localStorage.getItem("fxPairs") || '["USD/EUR","USD/JPY"]');
+    let charts = {};
+    let historyStore = {};
+    let price10MinAgo = {};
+    let lastRsiAlert = {};
+    let lastMacdAlert = {};
+
+    function updateNotifStatus() {
+      document.getElementById("notifStatus").textContent = "Notification" in window ? Notification.permission : "Not supported";
+    }
+    document.getElementById("enableNotifs").addEventListener("click", async () => {
+      if (!("Notification" in window)) return alert("Not supported in this browser");
+      await Notification.requestPermission();
+      updateNotifStatus();
+    });
+    function notify(title, body, tag) {
+      if (Notification.permission === "granted") new Notification(title, { body, tag });
+    }
+    function checkPriceAlert(pair, current) {
+      const prev = price10MinAgo[pair];
+      if (prev == null) { price10MinAgo[pair] = current; return; }
+      const pct = Math.abs((current - prev) / prev) * 100;
+      if (pct > 2) {
+        notify(pair + " moved " + pct.toFixed(1) + "%", "Now " + current.toFixed(5), pair);
+        price10MinAgo[pair] = current;
+      }
+    }
+
+    function generateHistory(pair) {
+      let price = PAIRS[pair];
+      const history = [];
+      const now = Date.now();
+      for (let i = 0; i < 360; i++) {
+        price *= 1 + (Math.random() - 0.5) * 0.0015;
+        history.push({ timestamp: new Date(now - (359 - i) * 10000).toISOString(), price: +price.toFixed(5) });
+      }
+      return history;
+    }
+    function getSummary(h) {
+      const p = h.map(x => x.price);
+      const cur = p.at(-1), old = p[0];
+      return { current_price: cur, high: Math.max(...p), low: Math.min(...p), percent_change: +(((cur - old) / old) * 100).toFixed(2) };
+    }
+
+    function sma(data, period) {
+      return data.map((_, i) => i < period - 1 ? null : +(data.slice(i - period + 1, i + 1).reduce((a,b)=>a+b,0)/period).toFixed(5));
+    }
+    function stdDev(data, period) {
+      return data.map((_, i) => {
+        if (i < period - 1) return null;
+        const slice = data.slice(i - period + 1, i + 1);
+        const mean = slice.reduce((a,b)=>a+b,0)/period;
+        return Math.sqrt(slice.reduce((a,b)=>a+(b-mean)**2,0)/period);
+      });
+    }
+    function bollinger(data, period=20, mult=2) {
+      const mid = sma(data, period);
+      const sd = stdDev(data, period);
+      return {
+        upper: mid.map((m,i) => m!=null && sd[i]!=null ? +(m + mult*sd[i]).toFixed(5) : null),
+        middle: mid,
+        lower: mid.map((m,i) => m!=null && sd[i]!=null ? +(m - mult*sd[i]).toFixed(5) : null)
+      };
+    }
+    function ema(data, period) {
+      const k = 2/(period+1);
+      let prev = null;
+      return data.map((v,i) => {
+        if (i < period-1) return null;
+        if (prev == null) prev = data.slice(0,period).reduce((a,b)=>a+b,0)/period;
+        prev = v*k + prev*(1-k);
+        return +prev.toFixed(5);
+      });
+    }
+    function rsi(data, period=14) {
+      const out = Array(period).fill(null);
+      let g=0, l=0;
+      for (let i=1; i<=period; i++) {
+        const d = data[i]-data[i-1];
+        if (d>0) g+=d; else l-=d;
+      }
+      let ag = g/period, al = l/period;
+      for (let i=period; i<data.length; i++) {
+        const d = data[i]-data[i-1];
+        ag = (ag*(period-1) + Math.max(d,0))/period;
+        al = (al*(period-1) + Math.max(-d,0))/period;
+        out.push(+(100 - 100/(1 + (al===0?100:ag/al))).toFixed(1));
+      }
+      return out;
+    }
+    function macdCalc(data) {
+      const e12 = ema(data,12), e26 = ema(data,26);
+      const line = e12.map((v,i) => v!=null && e26[i]!=null ? +(v-e26[i]).toFixed(5) : null);
+      const sig = ema(line.map(v=>v||0),9);
+      return { line, sig, hist: line.map((v,i) => v!=null && sig[i]!=null ? +(v-sig[i]).toFixed(5) : null) };
+    }
+
+    function initSelector() {
+      const el = document.getElementById("pairSelector");
+      Object.keys(PAIRS).forEach(pair => {
+        const id = "p"+pair.replace("/","");
+        el.innerHTML += `<div class="form-check">
+          <input class="form-check-input" type="checkbox" id="${id}" value="${pair}" ${selected.includes(pair)?"checked":""}>
+          <label class="form-check-label" for="${id}">${pair}</label>
+        </div>`;
+      });
+      el.querySelectorAll("input").forEach(cb => cb.onchange = () => {
+        const vals = [...el.querySelectorAll("input:checked")].map(x=>x.value);
+        if (vals.length > 5) { alert("Maximum 5 pairs"); cb.checked = false; return; }
+        selected = vals;
+        localStorage.setItem("fxPairs", JSON.stringify(selected));
+        refresh();
+      });
+    }
+
+    function renderWidget(pair, s) {
+      const col = document.createElement("div");
+      col.className = "col-md-6 col-lg-4";
+      const up = s.percent_change >= 0;
+      col.innerHTML = `<div class="card h-100">
+        <div class="card-body p-4">
+          <div class="text-muted small">${pair}</div>
+          <div class="widget-price mt-1">${s.current_price.toFixed(5)}</div>
+          <div class="${up?"text-success":"text-danger"} mb-3">${up?"+":""}${s.percent_change}% <span class="text-muted small">1h</span></div>
+          <div class="d-flex justify-content-between text-muted small mb-3">
+            <span>High ${s.high.toFixed(5)}</span>
+            <span>Low ${s.low.toFixed(5)}</span>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm w-100" onclick="downloadCSV('${pair}')">Export CSV</button>
+        </div>
+      </div>`;
+      document.getElementById("widgets").appendChild(col);
+    }
+
+    function makeChart(canvas, config) {
+      return new Chart(canvas, config);
+    }
+
+    function chartBase(history) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { labels: { color: "#1a1a1a", boxWidth: 10, font: { size: 11 } } },
+          tooltip: {
+            backgroundColor: "#1a1a1a",
+            titleColor: "#ffffff",
+            bodyColor: "#f0f0f0",
+            callbacks: { title: c => new Date(history[c[0].dataIndex].timestamp).toLocaleString() }
+          }
+        },
+        scales: {
+          x: { ticks: { color: "#5f6b7a", maxTicksLimit: 5, maxRotation: 0 }, grid: { color: "rgba(0,0,0,0.06)" } },
+          y: { ticks: { color: "#5f6b7a" }, grid: { color: "rgba(0,0,0,0.06)" } }
+        }
+      };
+    }
+
+    function renderCharts(pair, history) {
+      const prices = history.map(h => h.price);
+      const labels = history.map(h => new Date(h.timestamp).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}));
+      const bb = bollinger(prices);
+      const rsiData = rsi(prices);
+      const macd = macdCalc(prices);
+
+      const r = rsiData.at(-1);
+      if (r > 70 && lastRsiAlert[pair] !== "s") { notify(pair + " overbought", "RSI " + r + " — consider sell", pair+"r"); lastRsiAlert[pair]="s"; }
+      if (r < 30 && lastRsiAlert[pair] !== "b") { notify(pair + " oversold", "RSI " + r + " — consider buy", pair+"r"); lastRsiAlert[pair]="b"; }
+      const ml = macd.line, ms = macd.sig;
+      if (ml.at(-2) != null && ml.at(-1) > ms.at(-1) && ml.at(-2) <= ms.at(-2) && lastMacdAlert[pair] !== "b") {
+        notify(pair + " MACD buy", "MACD crossed above signal", pair+"m"); lastMacdAlert[pair]="b";
+      }
+      if (ml.at(-2) != null && ml.at(-1) < ms.at(-1) && ml.at(-2) >= ms.at(-2) && lastMacdAlert[pair] !== "s") {
+        notify(pair + " MACD sell", "MACD crossed below signal", pair+"m"); lastMacdAlert[pair]="s";
+      }
+
+      const block = document.createElement("div");
+      block.className = "pair-block";
+      block.innerHTML = `<h4 class="mb-3">${pair}</h4>`;
+      document.getElementById("charts").appendChild(block);
+
+      // Price + Bollinger Bands
+      const c1 = document.createElement("canvas");
+      block.appendChild(c1);
+      charts[pair+"p"] = makeChart(c1, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "Price", data: prices, borderColor: "#1a56db", borderWidth: 2.5, pointRadius: 0, tension: 0.15 },
+            { label: "Upper BB", data: bb.upper, borderColor: "rgba(220,38,38,0.55)", borderWidth: 1.2, pointRadius: 0, borderDash: [4,3] },
+            { label: "Middle", data: bb.middle, borderColor: "rgba(26,86,219,0.35)", borderWidth: 1, pointRadius: 0 },
+            { label: "Lower BB", data: bb.lower, borderColor: "rgba(13,148,136,0.55)", borderWidth: 1.2, pointRadius: 0, borderDash: [4,3] }
+          ]
+        },
+        options: chartBase(history)
+      });
+
+      // RSI
+      const labelRsi = document.createElement("div");
+      labelRsi.className = "section-title";
+      labelRsi.textContent = "RSI (14)";
+      block.appendChild(labelRsi);
+      const c2 = document.createElement("canvas");
+      c2.className = "sub";
+      block.appendChild(c2);
+      charts[pair+"r"] = makeChart(c2, {
+        type: "line",
+        data: { labels, datasets: [{ label: "RSI", data: rsiData, borderColor: "#7c3aed", borderWidth: 1.8, pointRadius: 0 }] },
+        options: { ...chartBase(history), scales: { ...chartBase(history).scales, y: { min:0, max:100, ticks:{color:"#5f6b7a"}, grid:{color:"rgba(0,0,0,0.06)"} } } }
+      });
+
+      // MACD
+      const labelMacd = document.createElement("div");
+      labelMacd.className = "section-title";
+      labelMacd.textContent = "MACD";
+      block.appendChild(labelMacd);
+      const c3 = document.createElement("canvas");
+      c3.className = "sub";
+      block.appendChild(c3);
+      charts[pair+"m"] = makeChart(c3, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "MACD", data: macd.line, borderColor: "#2563eb", borderWidth: 1.8, pointRadius: 0 },
+            { label: "Signal", data: macd.sig, borderColor: "#ea580c", borderWidth: 1.8, pointRadius: 0 },
+            { label: "Histogram", data: macd.hist, type: "bar", backgroundColor: macd.hist.map(v => v>=0 ? "rgba(13,148,136,0.55)" : "rgba(220,38,38,0.55)") }
+          ]
+        },
+        options: chartBase(history)
+      });
+    }
+
+    function downloadCSV(pair) {
+      const rows = historyStore[pair] || [];
+      const csv = "Timestamp,Price\n" + rows.map(r => r.timestamp + "," + r.price).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+      a.download = pair.replace("/","_") + ".csv";
+      a.click();
+    }
+
+    function refresh() {
+      document.getElementById("widgets").innerHTML = "";
+      document.getElementById("charts").innerHTML = "";
+      Object.values(charts).forEach(c => c.destroy());
+      charts = {};
+      selected.forEach(pair => {
+        const hist = generateHistory(pair);
+        historyStore[pair] = hist;
+        const sum = getSummary(hist);
+        checkPriceAlert(pair, sum.current_price);
+        renderWidget(pair, sum);
+        renderCharts(pair, hist);
+      });
+    }
+
+    initSelector();
+    updateNotifStatus();
+    refresh();
+    setInterval(refresh, 10000);
+  </script>
+</body>
+</html>

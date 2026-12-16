@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Smart Alex] — Every story keeps growing</title>
+<meta name="description" content="Prototype: a living creative home where every story keeps growing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0B0E1A;--deep:#141A2E;--mist:#2A3350;--starlight:#F4F1E8;--dim:#A9B0C7;--aurora:#7C5CFF;--ember:#FFB547;--tide:#3DD9C5;--rose:#FF6B8B;
+--grad:linear-gradient(135deg,#7C5CFF,#3DD9C5);
+--aurora-t:#A08BFF;--ember-t:#FFB547;--tide-t:#3DD9C5;--rose-t:#FF6B8B;
+--panel:rgba(20,26,46,.72);--panel2:rgba(42,51,80,.35);--line:#2A3350;--shadow:0 10px 40px rgba(124,92,255,.14);
+--f-head:'Fraunces','Cormorant Garamond',Georgia,serif;--f-body:'Source Serif 4',Georgia,serif;--f-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+--r:14px;--bgfx1:rgba(124,92,255,.20);--bgfx2:rgba(61,217,197,.10)}
+[data-theme=day]{--night:#FBF8F1;--deep:#FFFFFF;--mist:#DAD3C2;--starlight:#1B1F2E;--dim:#555D7A;--aurora-t:#6A47F0;--ember-t:#9A5B00;--tide-t:#0B7F72;--rose-t:#C7234F;
+--panel:rgba(255,255,255,.78);--panel2:rgba(124,92,255,.06);--line:#DAD3C2;--shadow:0 10px 36px rgba(80,60,160,.12);--bgfx1:rgba(124,92,255,.10);--bgfx2:rgba(61,217,197,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--starlight);font:16px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .4s,color .4s;
+background:radial-gradient(1100px 600px at 85% -10%,var(--bgfx1),transparent 70%),radial-gradient(900px 520px at -10% 25%,var(--bgfx2),transparent 70%),var(--night);background-attachment:fixed}
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:95}
+.top,main,footer{position:relative;z-index:2}
+a{color:var(--aurora-t);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2.4rem,6vw,4.6rem)}h2{font-size:clamp(1.6rem,3.4vw,2.4rem)}h3{font-size:1.3rem}h4{font-size:1.05rem}
+p{margin:0 0 1em}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.01em}
+.dim{color:var(--dim)}.small{font-size:.85rem}.tiny{font-size:.74rem}
+.gradtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.section{padding:56px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.section-head p{margin:0;color:var(--dim);max-width:60ch}
+.eyebrow{font:600 .72rem var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--tide-t);margin-bottom:10px;display:block}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.pad{padding:20px}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.7);box-shadow:0 0 0 1px rgba(124,92,255,.4),0 14px 40px rgba(124,92,255,.25)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;padding:10px 20px;border-radius:999px;font:600 .9rem var(--f-ui);transition:all .2s;text-decoration:none!important;color:var(--starlight);white-space:nowrap}
+.btn:hover{border-color:var(--aurora);box-shadow:0 0 18px rgba(124,92,255,.35)}
+.btn.primary{background:var(--aurora);border-color:transparent;color:#fff}
+.btn.primary:hover{background:linear-gradient(135deg,#7C5CFF,#4aa8d8);box-shadow:0 0 26px rgba(124,92,255,.55)}
+.btn.ember{background:var(--ember);color:#1B1F2E;border-color:transparent}
+.btn.sm{padding:6px 14px;font-size:.8rem}.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font:500 .82rem var(--f-ui);transition:.2s}
+.chip:hover{border-color:var(--aurora)}.chip.on{background:rgba(124,92,255,.22);border-color:var(--aurora);color:var(--starlight)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font:600 .72rem var(--f-ui);border:1px solid var(--line);color:var(--dim)}
+.pill.tide{color:var(--tide-t);border-color:rgba(61,217,197,.5)}.pill.ember{color:var(--ember-t);border-color:rgba(255,181,71,.55)}.pill.aurora{color:var(--aurora-t);border-color:rgba(124,92,255,.6)}.pill.rose{color:var(--rose-t);border-color:rgba(255,107,139,.55)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--tide);display:inline-block;box-shadow:0 0 0 0 rgba(61,217,197,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,217,197,.6)}70%{box-shadow:0 0 0 9px rgba(61,217,197,0)}100%{box-shadow:0 0 0 0 rgba(61,217,197,0)}}
+input,textarea,select{font:inherit;color:var(--starlight);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ember);outline-offset:1px}
+select option{background:var(--deep);color:var(--starlight)}
+label.f{display:block;font:600 .74rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+/* top nav */
+.top{position:sticky;top:0;z-index:70;background:var(--panel);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .in{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:600 1.25rem var(--f-head);color:var(--starlight)!important;text-decoration:none!important;letter-spacing:.02em}
+.logo svg{width:28px;height:28px;flex:none}
+.logo b{font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo i{font-style:normal;color:var(--ember-t);opacity:.9}
+nav.main{display:flex;gap:2px;margin-left:12px;flex:1}
+nav.main a{padding:8px 14px;border-radius:999px;color:var(--dim);font:500 .9rem var(--f-ui);text-decoration:none!important;transition:.2s}
+nav.main a:hover{color:var(--starlight);background:var(--panel2)}
+nav.main a.on{color:var(--starlight);background:rgba(124,92,255,.22);box-shadow:inset 0 0 0 1px rgba(124,92,255,.5)}
+.top .tools{display:flex;gap:10px;align-items:center}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;transition:.2s}
+.iconbtn:hover{border-color:var(--aurora);box-shadow:0 0 14px rgba(124,92,255,.4)}
+.sparkpill{font:600 .82rem var(--f-ui);color:var(--ember-t);border:1px solid rgba(255,181,71,.5);padding:6px 12px;border-radius:999px;background:rgba(255,181,71,.08);text-decoration:none!important}
+.burger{display:none}
+@media(max-width:960px){
+.burger{display:grid}
+nav.main{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;background:var(--panel-solid,var(--night));padding:12px 16px;border-bottom:1px solid var(--line);margin:0;backdrop-filter:blur(14px)}
+nav.main.open{display:flex;background:var(--night)}
+.top .in{gap:10px}.logo{flex:1}.sparkpill{padding:5px 10px}
+}
+/* hero */
+.hero{position:relative;padding:84px 0 64px;overflow:hidden}
+.hero .geo{position:absolute;right:-120px;top:-60px;width:760px;max-width:120vw;opacity:.55;animation:spin 240s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{max-width:12ch;margin-bottom:.3em}
+.hero .lead{font:400 clamp(1.1rem,2vw,1.4rem)/1.55 var(--f-body);color:var(--dim);max-width:46ch;margin-bottom:28px}
+.hero .stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:44px}
+.hero .stats div b{display:block;font:600 1.8rem var(--f-head)}.hero .stats div span{color:var(--dim);font-size:.82rem}
+.geo .l{fill:none;stroke:var(--aurora);stroke-width:1}.geo .o{fill:none;stroke:var(--tide);stroke-width:1.4}
+/* art */
+.art{display:block;width:100%;height:auto;border-radius:12px;overflow:hidden}
+.cover{aspect-ratio:16/10;overflow:hidden;border-radius:12px 12px 0 0;background:var(--deep)}.cover svg{width:100%;height:100%;display:block}
+.acard .body{padding:16px 18px 18px}
+.acard h3{margin:6px 0 6px}.acard p{color:var(--dim);font-size:.9rem;margin:0 0 12px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:.78rem}
+.live{color:var(--tide-t);font:500 .74rem var(--f-mono);display:inline-flex;align-items:center;gap:7px}
+.ring{display:block}.ring .bg{stroke:var(--mist);fill:none}.ring .fg{fill:none;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring text{fill:var(--starlight);font-family:var(--f-mono)}
+.race{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 16px;scroll-snap-type:x proximity}
+.race .rc{min-width:300px;flex:1;display:flex;gap:16px;align-items:center;padding:18px;scroll-snap-align:start}
+.steps{counter-reset:s}.step{padding:24px;position:relative}.step .n{font:500 .8rem var(--f-mono);color:var(--ember-t)}
+.step .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(124,92,255,.18);margin-bottom:14px;font-size:1.4rem}
+.values{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.values .v{padding:18px}.values .v b{font:600 1.05rem var(--f-head);display:block;margin-bottom:6px}.values .v span{color:var(--dim);font-size:.86rem}
+.mission{padding:36px}.mission .full{font:400 1.15rem/1.75 var(--f-body);max-width:72ch;color:var(--starlight)}
+.mission .short{font:600 clamp(1.4rem,3vw,2rem)/1.3 var(--f-head);margin-bottom:18px}
+/* wall */
+.wall{columns:4 220px;column-gap:16px}
+.tile{break-inside:avoid;margin-bottom:16px;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--deep)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(5,7,16,.88));font-size:.74rem;color:#F4F1E8;display:flex;justify-content:space-between;gap:6px;opacity:0;transition:.25s}
+.tile:hover .cap,.tile:focus-within .cap{opacity:1}
+.tile .ty{position:absolute;top:8px;left:8px;font:500 .66rem var(--f-mono);padding:2px 8px;border-radius:999px;background:rgba(5,7,16,.72);color:#F4F1E8;z-index:2}
+.tile .ribbon{position:absolute;top:8px;right:8px;font:600 .64rem var(--f-ui);padding:2px 8px;border-radius:999px;background:var(--ember);color:#1B1F2E;z-index:2}
+.tile.write{padding:22px 18px 16px;font:italic 1.05rem/1.5 var(--f-body);background:linear-gradient(160deg,var(--deep),rgba(124,92,255,.12))}
+.tile.write .by{font:500 .72rem var(--f-ui);color:var(--dim);margin-top:12px;font-style:normal;display:block}
+.av{display:inline-grid;place-items:center;border-radius:50%;font:600 .68rem var(--f-ui);color:#0B0E1A;flex:none;border:2px solid var(--night)}
+.avs{display:flex}.avs .av{margin-left:-8px}.avs .av:first-child{margin-left:0}
+/* forum list */
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.board{padding:20px;display:block;color:inherit!important;text-decoration:none!important}
+.board .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:rgba(124,92,255,.16);margin-bottom:12px}
+.board h3{margin-bottom:4px}.board p{color:var(--dim);font-size:.88rem;margin-bottom:12px}
+.threads .th{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);color:inherit!important;text-decoration:none!important;transition:.2s}
+.threads .th:hover{background:var(--panel2)}.threads .th:last-child{border-bottom:0}
+.threads .th b{font-weight:600}.threads .th .sub{color:var(--dim);font-size:.8rem}
+.post{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px}
+.post+.post{border-top:1px solid var(--line)}
+.post .body{font:400 1.02rem/1.65 var(--f-body)}
+.react{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 11px;font:500 .8rem var(--f-ui);margin-right:6px;transition:.2s}
+.react:hover{border-color:var(--ember)}.react.on{background:rgba(255,181,71,.16);border-color:var(--ember)}
+.crumbs{font-size:.84rem;color:var(--dim);margin-bottom:18px}.crumbs a{color:var(--dim)}
+.page-head{padding:44px 0 24px}.page-head p.lead{color:var(--dim);font:400 1.15rem/1.6 var(--f-body);max-width:62ch;margin:0}
+/* library */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.filters input{max-width:280px;border-radius:999px}.filters select{width:auto;border-radius:999px}
+.list .acard{display:grid;grid-template-columns:240px 1fr}.list .cover{border-radius:12px 0 0 12px;height:100%;aspect-ratio:auto}
+.list.grid{grid-template-columns:1fr}
+/* article */
+.art-layout{display:grid;grid-template-columns:270px minmax(0,1fr) 370px;gap:26px;align-items:start;padding-top:28px}
+.art-layout.chat-closed{grid-template-columns:270px minmax(0,1fr)}
+.art-layout.chat-closed .chat{display:none}
+.rail{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;padding:18px}
+.rail h4{font:600 .72rem var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--aurora),var(--tide) 60%,var(--mist))}
+.tl li{position:relative;padding:0 0 14px 36px}
+.tl button{all:unset;display:block;cursor:pointer;width:100%;border-radius:12px;padding:8px 10px;margin:-8px -10px;transition:.2s}
+.tl button:hover{background:var(--panel2)}.tl button:focus-visible{outline:2px solid var(--ember)}
+.tl .orb{position:absolute;left:3px;top:4px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--tide) 45%,var(--aurora));box-shadow:0 0 calc(var(--g,.5)*22px) calc(var(--g,.5)*6px) rgba(61,217,197,calc(var(--g,.5)*.8));opacity:calc(.45 + var(--g,.5)*.55);transition:.3s}
+.tl li.sel .orb{box-shadow:0 0 0 3px var(--night),0 0 0 5px var(--ember),0 0 22px 6px rgba(255,181,71,.6);background:radial-gradient(circle at 35% 30%,#fff,var(--ember) 50%,#ff8a47)}
+.tl li.sel button{background:rgba(255,181,71,.10);box-shadow:inset 0 0 0 1px rgba(255,181,71,.45)}
+.tl .vn{font:600 .84rem var(--f-mono);color:var(--starlight)}.tl .ts{font:400 .7rem var(--f-mono);color:var(--dim);display:block;margin:2px 0 4px}
+.tl .nt{font-size:.8rem;color:var(--dim);line-height:1.4}.tl .wd{font:500 .7rem var(--f-mono)}
+.wd.pos{color:var(--tide-t)}.wd.neg{color:var(--rose-t)}
+.reader{padding:36px 44px 40px;min-width:0}
+.reader .prog{position:sticky;top:64px;height:3px;background:transparent;margin:-36px -44px 28px;z-index:5;border-radius:14px 14px 0 0;overflow:hidden}
+.reader .prog i{display:block;height:100%;width:0;background:var(--grad);box-shadow:0 0 10px var(--tide)}
+.reader h1{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:.2em}
+.reader .sub{font:italic 1.2rem var(--f-body);color:var(--dim);margin-bottom:18px}
+.reader .byline{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.vbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 26px}
+.switch{display:inline-flex;align-items:center;gap:10px;font:500 .84rem var(--f-ui);cursor:pointer;user-select:none;background:none;border:0;padding:0}
+.switch .tr{width:40px;height:22px;border-radius:999px;background:var(--mist);position:relative;transition:.25s}
+.switch .tr:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--starlight);transition:.25s}
+.switch.on .tr{background:var(--tide)}.switch.on .tr:after{transform:translateX(18px);background:#0B0E1A}
+.prose{font:400 clamp(1.05rem,1.4vw,1.2rem)/1.75 var(--f-body);max-width:70ch}
+.prose p{margin:0 0 1.15em;position:relative}
+.prose p:first-child:first-letter{font:600 3.6em/.85 var(--f-head);float:left;padding:6px 10px 0 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prose p.flash{animation:flash 1.6s}
+@keyframes flash{0%,60%{background:rgba(255,181,71,.25)}100%{background:transparent}}
+.diff-on .ins{background:rgba(61,217,197,.2);box-shadow:0 1px 0 var(--tide);border-radius:3px;padding:0 1px}
+.diff-on .del{color:var(--rose-t);text-decoration:line-through;opacity:.75;background:rgba(255,107,139,.1);border-radius:3px;padding:0 1px}
+.diff-on p.newp{border-left:3px solid var(--tide);padding-left:14px;margin-left:-17px;background:linear-gradient(90deg,rgba(61,217,197,.08),transparent)}
+.diff-on p.delp{border-left:3px solid var(--rose);padding-left:14px;margin-left:-17px}
+.legend{font-size:.78rem;color:var(--dim)}
+.askpop{position:fixed;z-index:80;display:none}
+.vnote{background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.35);border-radius:12px;padding:12px 16px;font-size:.88rem;margin-bottom:20px}
+.old-banner{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.45)}
+.chat{position:sticky;top:84px;height:calc(100vh - 104px);min-height:480px;display:flex;flex-direction:column;overflow:hidden}
+.chat header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.bot-av{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff 0,var(--ember) 28%,var(--aurora) 75%);box-shadow:0 0 18px rgba(255,181,71,.55);display:grid;place-items:center;font-size:1.2rem;color:#1B1F2E}
+.chat header .nm{font:600 1.05rem var(--f-head)}.chat header .ps{font-size:.76rem;color:var(--dim);line-height:1.3}
+.chat .know{padding:6px 18px;font:400 .7rem var(--f-mono);color:var(--tide-t);border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.msgs{flex:1;overflow-y:auto;padding:16px 16px 6px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:92%;padding:10px 14px;border-radius:16px;font:400 .95rem/1.5 var(--f-ui);animation:rise .3s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.msg.bot{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--aurora);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg q{display:block;font:italic .95rem/1.5 var(--f-body);border-left:2px solid var(--ember);padding-left:10px;margin:6px 0;quotes:none;color:var(--starlight)}
+.cite{border:1px solid rgba(255,181,71,.55);background:rgba(255,181,71,.1);color:var(--ember-t);font:500 .7rem var(--f-mono);border-radius:999px;padding:1px 9px;margin:0 2px}
+.cite:hover{background:rgba(255,181,71,.25)}
+.typing{display:flex;gap:5px;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:blink 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.starters{padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap}
+.starters .chip{font-size:.76rem;text-align:left}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat form input{border-radius:999px}
+.chat .quota{font-size:.68rem;text-align:center;color:var(--dim);padding:0 0 8px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:75;display:none}
+.chat-x{display:none}
+.below{margin-top:34px}.below>section{margin-bottom:40px}
+.bar{height:14px;border-radius:999px;background:var(--mist);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:999px;box-shadow:0 0 14px var(--tide);transition:width 1s}
+.bar.ember i{background:linear-gradient(90deg,#FF8A47,var(--ember))}
+.cm{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.cm:last-child{border:0}
+/* studio */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:12px 18px;color:var(--dim);font:600 .92rem var(--f-ui);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--starlight);border-color:var(--ember)}
+.studio{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+.styles{display:flex;gap:8px;flex-wrap:wrap}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.res{border:2px solid transparent;border-radius:14px;padding:0;background:none;overflow:hidden;position:relative;transition:.2s}
+.res:hover{border-color:var(--mist)}.res.sel{border-color:var(--ember);box-shadow:0 0 22px rgba(255,181,71,.4)}
+.res .art{border-radius:12px}
+.empty{min-height:300px;display:grid;place-items:center;text-align:center;color:var(--dim);padding:30px;border:1px dashed var(--mist);border-radius:14px}
+.conj{min-height:300px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(110deg,var(--panel2) 30%,rgba(124,92,255,.25) 50%,var(--panel2) 70%);background-size:200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.stage{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--deep);border:1px solid var(--line)}
+.stage svg{width:100%;height:100%;display:block}
+.stage.a-drift svg{animation:drift var(--dur,5s) ease-in-out var(--it,infinite)}
+.stage.a-pulse svg{animation:apulse var(--dur,5s) ease-in-out var(--it,infinite)}
+.stage.a-morph svg{animation:morph var(--dur,5s) ease-in-out var(--it,infinite)}
+.stage.a-parallax svg .l1{animation:par1 var(--dur,5s) ease-in-out var(--it,infinite)}
+.stage.a-parallax svg .l2{animation:par2 var(--dur,5s) ease-in-out var(--it,infinite)}
+.stage.a-parallax svg .l3{animation:par3 var(--dur,5s) ease-in-out var(--it,infinite)}
+.stage.a-parallax svg{overflow:visible}
+.stage .bl{position:absolute;inset:0;pointer-events:none;display:none}
+.stage.a-bloom .bl{display:block}
+.bl i{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--c,#FFB547);box-shadow:0 0 10px var(--c,#FFB547);opacity:0;animation:bloom var(--dur,5s) ease-out var(--it,infinite)}
+@keyframes drift{0%,100%{transform:scale(1.14) translate(-3%,-2%)}50%{transform:scale(1.14) translate(3%,2%)}}
+@keyframes apulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.1);filter:brightness(1.35) saturate(1.3)}}
+@keyframes morph{0%,100%{transform:rotate(0) scale(1);filter:hue-rotate(0)}50%{transform:rotate(6deg) scale(1.18) skewX(4deg);filter:hue-rotate(90deg)}}
+@keyframes par1{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
+@keyframes par2{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+@keyframes par3{0%,100%{transform:translateX(-60px)}50%{transform:translateX(60px)}}
+@keyframes bloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3)}}
+.tlbar{height:4px;background:var(--mist);border-radius:4px;margin-top:10px;overflow:hidden}.tlbar i{display:block;height:100%;width:0;background:var(--grad)}
+.tlbar.go i{animation:tlgo var(--dur,5s) linear var(--it,infinite)}@keyframes tlgo{to{width:100%}}
+.tile svg.art{border-radius:0}
+.tile.anim svg{animation:drift 6s ease-in-out infinite}
+.tile.anim.p2 svg{animation:apulse 4s ease-in-out infinite}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bd{padding:22px 18px;text-align:center;position:relative}
+.bd.locked .gem{filter:grayscale(1) brightness(.7);opacity:.55}.bd.locked h4{color:var(--dim)}
+.gem{width:104px;height:104px;margin:0 auto 12px;display:block;overflow:visible}
+.gem.t-common{filter:drop-shadow(0 0 10px rgba(220,224,240,.55))}
+.gem.t-uncommon{filter:drop-shadow(0 0 12px rgba(61,217,197,.75))}
+.gem.t-rare{filter:drop-shadow(0 0 14px rgba(124,92,255,.85))}
+.gem.t-epic{filter:drop-shadow(0 0 16px rgba(255,181,71,.9))}
+.gem.t-legendary{animation:prism 6s linear infinite}
+.gem.t-limited{filter:drop-shadow(0 0 14px rgba(255,107,139,.8))}
+@keyframes prism{0%{filter:drop-shadow(0 0 16px #FF6B8B) hue-rotate(0)}50%{filter:drop-shadow(0 0 20px #3DD9C5) hue-rotate(180deg)}100%{filter:drop-shadow(0 0 16px #FF6B8B) hue-rotate(360deg)}}
+.bd.locked .gem.t-legendary{animation:none}
+.bd .how{font-size:.82rem;color:var(--dim);min-height:3.2em;margin-bottom:10px}
+.tier{font:600 .66rem var(--f-ui);letter-spacing:.14em;text-transform:uppercase;padding:2px 10px;border-radius:999px;border:1px solid}
+.tier.common{color:#C9CEE0;border-color:#8D93A8}.tier.uncommon{color:var(--tide-t);border-color:var(--tide)}.tier.rare{color:var(--aurora-t);border-color:var(--aurora)}.tier.epic{color:var(--ember-t);border-color:var(--ember)}
+.tier.legendary{background:linear-gradient(90deg,var(--rose),var(--ember),var(--tide),var(--aurora));-webkit-background-clip:text;background-clip:text;color:transparent;border-color:var(--ember)}.tier.limited{color:var(--rose-t);border-color:var(--rose)}
+.state{position:absolute;top:12px;right:12px;font:600 .64rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+.xp{margin-bottom:16px}.xp .row{margin-bottom:6px}
+/* mint */
+.mintgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.constel{position:relative;aspect-ratio:800/420;width:100%;overflow:hidden;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(124,92,255,.12),transparent 70%)}
+.constel svg{width:100%;height:100%;display:block}
+.star{transition:r .4s,fill .4s,opacity .4s}
+.star.new{animation:newstar 1.4s ease-out}
+@keyframes newstar{0%{r:16;opacity:.2}100%{opacity:1}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel2)}
+.seg button{background:none;border:0;padding:7px 16px;border-radius:999px;font:600 .82rem var(--f-ui);color:var(--dim)}
+.seg button.on{background:var(--aurora);color:#fff;box-shadow:0 0 14px rgba(124,92,255,.5)}
+.bigring{display:grid;place-items:center;gap:6px;text-align:center}
+.status-banner{padding:18px 22px;border-radius:14px;margin-bottom:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.status-banner.locked{background:rgba(42,51,80,.4);border:1px solid var(--mist)}
+.status-banner.eligible{background:rgba(255,181,71,.12);border:1px solid var(--ember);box-shadow:0 0 30px rgba(255,181,71,.2)}
+.status-banner.minted{background:linear-gradient(120deg,rgba(124,92,255,.2),rgba(61,217,197,.16));border:1px solid var(--tide)}
+.donut{width:100%;max-width:260px;display:block;margin:0 auto}.donut circle.seg{transition:stroke-width .2s;cursor:pointer}.donut circle.seg:hover,.donut circle.seg.hl{stroke-width:34}
+.legend-r{list-style:none;padding:0;margin:14px 0 0}.legend-r li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.88rem;align-items:center}
+.sw{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:8px}
+table.t{width:100%;border-collapse:collapse;font-size:.88rem}table.t th{text-align:left;font:600 .7rem var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line)}table.t td{padding:10px;border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto}
+.optin{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.optin input{width:auto}
+.pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.piece{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deep)}.piece .m{padding:8px 10px;font-size:.74rem;color:var(--dim)}
+/* wallet */
+.profile-head{padding:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.balance{font:600 clamp(2.4rem,5vw,3.6rem) var(--f-head);color:var(--ember-t)}
+.spark-ic{display:inline-block;color:var(--ember)}
+.tx{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.tx:last-child{border:0}
+.tx .amt{font:500 .9rem var(--f-mono)}.amt.pos{color:var(--tide-t)}.amt.neg{color:var(--rose-t)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}.bars i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--grad);min-height:4px}.bars span{font:400 .68rem var(--f-mono);color:var(--dim)}
+/* toasts */
+#toasts{position:fixed;right:18px;top:78px;z-index:120;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 36px))}
+.toast{padding:14px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;animation:rise .35s;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.toast.badge{border-color:var(--ember);box-shadow:0 0 30px rgba(255,181,71,.35)}.toast.out{opacity:0;transform:translateX(30px);transition:.4s}
+.toast .gem{width:52px;height:52px;margin:0}.toast b{display:block;font-family:var(--f-head)}
+.protolabel{position:fixed;left:12px;bottom:10px;z-index:60;font:500 .66rem var(--f-mono);color:var(--dim);opacity:.7;padding:3px 9px;border:1px dashed var(--mist);border-radius:999px;background:var(--panel);pointer-events:none}
+footer.site{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 70px;color:var(--dim);font-size:.88rem}
+footer.site .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer.site a{color:var(--dim);margin-right:16px}
+.view-in{animation:viewin .28s ease-out}@keyframes viewin{from{opacity:0;transform:translateY(6px)}}
+.callout{padding:16px 20px;border-left:3px solid var(--ember);background:rgba(255,181,71,.08);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--dim)}
+.hide{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* responsive */
+@media(max-width:1100px){
+.art-layout{grid-template-columns:240px minmax(0,1fr)}.art-layout.chat-closed{grid-template-columns:240px minmax(0,1fr)}
+.chat{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;height:72vh;z-index:85;border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .35s}
+.chat.open{transform:none}.chat-x{display:inline-grid}.fab{display:inline-flex}
+.values{grid-template-columns:repeat(2,1fr)}.badges{grid-template-columns:repeat(3,1fr)}.studio{grid-template-columns:1fr}.mintgrid{grid-template-columns:1fr}
+.g4{grid-template-columns:repeat(2,1fr)}.boards{grid-template-columns:repeat(2,1fr)}.pieces{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:820px){
+.art-layout,.art-layout.chat-closed{grid-template-columns:minmax(0,1fr);padding-top:16px}
+.rail{position:static;max-height:none;padding:12px 14px;overflow:visible}
+.tl{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x proximity}.tl:before{display:none}
+.tl li{flex:0 0 190px;padding:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px}.tl button{margin:0;padding:10px 12px 10px 34px}
+.tl .orb{left:10px;top:12px}.tl li.sel{border-color:var(--ember)}
+.reader{padding:22px 18px 28px}.reader .prog{margin:-22px -18px 20px}
+.g3,.g2{grid-template-columns:1fr}.hero{padding:48px 0 40px}.hero .geo{width:480px;right:-200px;opacity:.4}
+.badges{grid-template-columns:repeat(2,1fr)}.boards{grid-template-columns:1fr}.pieces{grid-template-columns:repeat(2,1fr)}
+.list .acard{grid-template-columns:1fr}.list .cover{border-radius:12px 12px 0 0}
+.threads .th{grid-template-columns:auto 1fr;gap:8px 12px}.threads .th .rep,.threads .th .when{grid-column:2;font-size:.78rem;color:var(--dim)}
+.post{grid-template-columns:40px 1fr;padding:16px}
+}
+@media(max-width:560px){
+.wrap{padding:0 16px}.values{grid-template-columns:1fr}.g4{grid-template-columns:1fr}.section{padding:38px 0}
+.mission{padding:22px}.protolabel{display:none}.results{grid-template-columns:1fr 1fr;gap:10px}
+.badges{gap:10px}.bd{padding:16px 8px}.gem{width:84px;height:84px}.sparkpill{display:none}
+.toast{padding:10px 12px}#toasts{top:70px}
+}
+/*extra*/
+@media(max-width:560px){.g4.s2{grid-template-columns:1fr 1fr}}
+.tl button{box-sizing:border-box}
+@media(max-width:560px){#thr{grid-template-columns:1fr!important;justify-items:center;text-align:center}#thr .row{justify-content:center}.avs .av:nth-child(n+9){display:none}.reader .vbar{gap:8px}.hero .stats{gap:20px}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.hero .geo{animation:none}}
+</style>
+</head>
+<body>
+<a class="sr" href="#/home">Skip to top</a>
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap in">
+<a class="logo" href="#/home" aria-label="[Smart Alex] home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#3DD9C5"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#lg)" stroke-width="1.5"/><circle cx="16" cy="9" r="7" fill="none" stroke="url(#lg)" stroke-width="1" opacity=".7"/><circle cx="16" cy="23" r="7" fill="none" stroke="url(#lg)" stroke-width="1" opacity=".7"/><circle cx="16" cy="16" r="2.6" fill="#FFB547"/></svg><span><i>[</i><b>Smart Alex</b><i>]</i></span></a>
+<nav class="main" id="mainnav" aria-label="Main"></nav>
+<div class="tools"><a class="sparkpill" href="#/wallet" id="sparkpill" title="Your Sparks balance (mock)">✦ 0</a>
+<button class="iconbtn" data-act="theme" aria-label="Toggle Night / Daybreak theme" title="Night / Daybreak" id="themebtn">☾</button>
+<button class="iconbtn burger" data-act="menu" aria-label="Menu">☰</button></div>
+</div></header>
+<main id="view" tabindex="-1"></main>
+<footer class="site"><div class="wrap cols">
+<div><div class="logo" style="margin-bottom:8px"><span><i>[</i><b>Smart Alex</b><i>]</i></span></div><div>Every story keeps growing.</div></div>
+<div><a href="#/home">Mission</a><a href="#/home">Guide</a><a href="#/mint">Royalty policy</a><a href="#/home">Terms</a><a href="#/home">Privacy</a></div>
+<div class="small" style="max-width:380px">Prototype with mock data: no real AI, accounts, blockchain, or payments. Sparks, NFTs and royalties are simulated and subject to legal review before launch.</div>
+</div></footer>
+<div id="toasts" aria-live="polite"></div>
+<button class="btn primary fab" id="fab" data-act="chat">✦ Ask the article</button>
+<div class="protolabel">Prototype: mock data</div>
+<script>
+'use strict';
+/* =====================================================================
+MOCK DATA — edit freely. Everything the prototype shows lives here.
+Times are ISO with explicit Central offsets (CST -06:00, CDT -05:00).
+===================================================================== */
+const DATA = {
+site: { name: '[Smart Alex]', tagline: 'Every story keeps growing.' },
+NOW: '2026-12-14T12:45:00-06:00', // frozen "now" so relative times stay stable
+mission: {
+short: '[Smart Alex] is a living creative home where every story keeps growing, every reader can become a creator, and every creator shares in what they help build.',
+full: 'We believe writing shouldn’t freeze the moment it’s published. On [Smart Alex], every essay and article is alive: it has its own chatbot that knows it deeply, it evolves in timestamped versions you can travel through, and it can be reimagined as images and animation. Fans don’t just read; they talk with the work, create alongside it, earn recognition for what they contribute, and, once a community of at least 100 creators has gathered around a work, help turn it into collectible, royalty-bearing digital art. Our mission is to draw fans and their own audiences into one shared creative ecosystem where imagination is credited, rewarded, and remembered.',
+values: [
+{ t: 'Living work', d: 'Nothing is final; every change is preserved and visible.', g: '☾' },
+{ t: 'Credit is sacred', d: 'Every contribution is attributed and timestamped.', g: '✦' },
+{ t: 'Community before commerce', d: 'Minting unlocks only when a real community exists (100 creators).', g: '❂' },
+{ t: 'Fair share', d: 'Creators who build value share in the royalties.', g: '◈' },
+{ t: 'Wonder', d: 'Luminous, a little magical, and welcoming to beginners.', g: '✧' }
+]
+},
+// 30 mock creators + the author. [username, display name, role]
+creators: [
+['novawren','Nova Wren','Creator'],['tobiasquill','Tobias Quill','Creator'],['inesmarlow','Ines Marlow','Creator'],['kofiadair','Kofi Adair','Creator'],
+['selenepark','Selene Park','Moderator'],['mateorios','Mateo Rios','Creator'],['liorvance','Lior Vance','Creator'],['aylamoreno','Ayla Moreno','Creator'],
+['juntakeda','Jun Takeda','Creator'],['priyanair','Priya Nair','Creator'],['orlafinch','Orla Finch','Creator'],['dmitrivolk','Dmitri Volk','Creator'],
+['wrencalder','Wren Calder','Creator'],['zadieokafor','Zadie Okafor','Creator'],['hanasato','Hana Sato','Creator'],['bramholloway','Bram Holloway','Moderator'],
+['esmelarkin','Esme Larkin','Creator'],['rafaelquinn','Rafael Quinn','Creator'],['tamsinreed','Tamsin Reed','Creator'],['idrisbell','Idris Bell','Creator'],
+['minacastellan','Mina Castellan','Creator'],['oskarlind','Oskar Lind','Creator'],['noorhaddad','Noor Haddad','Creator'],['callumfrey','Callum Frey','Creator'],
+['sunnyadeyemi','Sunny Adeyemi','Creator'],['piavasquez','Pia Vasquez','Creator'],['theomarsh','Theo Marsh','Creator'],['luzferreira','Luz Ferreira','Creator'],
+['embercho','Ember Cho','Creator'],['cassnovak','Cass Novak','Creator']
+],
+author: { username: 'alex', name: 'Alex', role: 'Author · Admin' },
+me: { username: 'you', name: 'Guest Creator', joined: '2026-10-02T09:15:00-05:00', sparks: 1240, wallet: '0x7a3f…c91e (mock)',
+earned: ['firstlight','curiousmind','timetraveler','firstspark','animator','founding'], pinned: ['founding','animator','firstspark'] },
+articles: [
+{ slug:'the-lantern-and-the-loom', title:'The Lantern and the Loom', sub:'On finishing nothing, and why that might be the point.', blurb:'Why a story might be closer to cloth than to stone, and what happens when readers can weave.', tags:['Craft','Living work'], v:7, updated:'2026-12-14T12:40:00-06:00', creators:63, read:6, style:'luminous', seed:11, full:true },
+{ slug:'the-glass-orchard', title:'The Glass Orchard', sub:'A fable about fruit that remembers every hand.', blurb:'A short fable of a town whose orchard grows glass fruit, and the children who learn to read the reflections.', tags:['Fable','Minted'], v:5, updated:'2026-10-21T18:05:00-05:00', creators:104, minted:true, read:9, style:'watercolor', seed:23 },
+{ slug:'salt-and-starlight', title:'Salt and Starlight', sub:'Two coastlines, one night sky.', blurb:'An essay on sailing by memory: how we navigate by stars that have already moved.', tags:['Essay','Cosmos'], v:6, updated:'2026-12-13T21:30:00-06:00', creators:98, read:7, style:'cosmic', seed:31 },
+{ slug:'a-map-of-small-rooms', title:'A Map of Small Rooms', sub:'Fourteen rooms, one house, no doors.', blurb:'A walk through remembered rooms, each rewritten whenever someone remembers it differently.', tags:['Memoir','Place'], v:4, updated:'2026-12-09T09:10:00-06:00', creators:74, read:11, style:'ink', seed:47 },
+{ slug:'what-the-river-remembered', title:'What the River Remembered', sub:'A listening exercise.', blurb:'A river tells its story to three listeners; each version is told from the water’s point of view.', tags:['Fiction','Nature'], v:3, updated:'2026-12-02T15:00:00-06:00', creators:41, read:5, style:'watercolor', seed:59 },
+{ slug:'notes-on-sacred-proportion', title:'Notes on Sacred Proportion', sub:'Circles, hexagons, and the ratios we keep rediscovering.', blurb:'A beginner’s notebook on sacred geometry: why the same shapes keep appearing across cultures.', tags:['Geometry','Notes'], v:3, updated:'2026-11-27T11:20:00-06:00', creators:12, read:8, style:'sacred', seed:71 }
+],
+/* The sample article. 'base' is version 1. Each later version applies 'edits' to the previous one, in order:
+['r', index, 'text'] replace paragraph | ['i', index, 'text'] insert before index | ['d', index] delete paragraph. */
+sample: {
+slug: 'the-lantern-and-the-loom',
+bot: { name: 'Lumen', title: 'The Voice of The Lantern and the Loom', persona: 'Warm, curious, a little poetic. I only say what the essay says, and I always tell you which version I mean.',
+starters: ['What changed between v2 and v5?', 'What did this say originally?', 'What is the lantern?', 'Give me an image idea to create', 'What happens at 100 creators?'] },
+base: [
+'Every story I loved as a child was finished before I met it. The ink was dry, the cover was closed, and all that remained for me to do was admire it, like a house with every light turned off.',
+'I used to think this was what made stories safe. A finished thing can be taken down from the shelf, dusted, and handed to someone else without a single piece of it moving. Nothing could be lost, because nothing could be changed.',
+'But I have noticed that the stories I return to most are the ones that kept moving in me. I remember a book differently each decade. The villain softens. The quiet aunt in the third chapter becomes the whole point. The book did not change; I did, and the story seemed to be willing to change with me.',
+'A loom is a machine for patience. Thread goes over and under, and a pattern appears that no single thread contains. I think a story is closer to cloth than to stone: made of many passes, each one visible if you look closely at the weave.',
+'A lantern is the other half of the picture. A lantern does not make the road; it only lets you see a few steps of it at a time. The writer carries the light, and the reader decides which way to walk.',
+'So here is my proposal, offered plainly: let the work stay unfinished in public. Publish the first draft of the idea, and let it grow where people can watch.',
+'I do not know yet what this will look like. I only know that I would rather keep a lantern lit than close a door.'
+],
+versions: [
+{ n:1, ts:'2026-03-03T20:15:00-06:00', note:'First draft: the loom and the lantern, and a plain proposal.', edits:[] },
+{ n:2, ts:'2026-04-19T10:30:00-05:00', note:'Tightened the opening; added the margin-notes memory.', edits:[
+['r',0,'Every story I loved as a child was finished before I met it. The ink was dry, the cover was closed, and all that remained was to admire it, like a house with every light turned off.'],
+['i',3,'My grandmother’s copy of a fairy tale collection had her pencil notes in the margins. Next to the wolf she had written, in small slanted letters, “not so bad?” I have never forgotten it. Her version of the story was already a different story from mine.'] ] },
+{ n:3, ts:'2026-06-30T19:05:00-05:00', note:'Introduced the timestamp idea: every change leaves a ring.', edits:[
+['i',6,'Every change should leave a mark. If a sentence is rewritten, the earlier sentence should still be findable, with a date on it, the way tree rings keep every season. Nobody should have to wonder what the story used to say.'],
+['r',7,'So here is my proposal, offered plainly: let the work stay unfinished in public. Publish the first draft of the idea, let it grow where people can watch, and keep every earlier draft.'] ] },
+{ n:4, ts:'2026-09-12T08:50:00-05:00', note:'Gave readers a thread: credit for answers, drawings and remixes. Trimmed the “safe” paragraph.', edits:[
+['r',1,'I used to think this was what made stories safe. A finished thing can be handed to someone else without a single piece of it moving.'],
+['i',6,'And readers are not only walkers. Some of them carry lanterns of their own. When a reader answers a story with a drawing, a remix, or a single sharp question, they are adding a thread to the cloth, and the cloth should say whose thread it is.'] ] },
+{ n:5, ts:'2026-11-08T14:20:00-06:00', note:'Named the number: a hundred creators before a work becomes shared property.', edits:[
+['i',9,'If enough people weave into one cloth, it becomes theirs as much as mine. I have decided that a hundred is the number where I stop calling it my story and start calling it ours: a hundred distinct creators, each with something accepted into the weave. At that point the work can leave the loom and become an object others can hold, share, and share in.'],
+['r',10,'I do not know yet what this will look like, or what it will be called. I only know that I would rather keep a lantern lit than close a door.'] ] },
+{ n:6, ts:'2026-12-01T09:00:00-06:00', note:'Deepened the loom image; fixed a muddled sentence about the aunt.', edits:[
+['r',2,'But I have noticed that the stories I return to most are the ones that kept moving in me. I remember a book differently each decade. The villain softens. The quiet aunt in the third chapter becomes the whole point. The book never changed; I did, and the story seemed willing to change with me. That, I think, is the oldest kind of evolution.'],
+['r',4,'A loom is a machine for patience. Thread goes over and under, and a pattern appears that no single thread contains. Pull one thread and you will feel the whole cloth answer. I think a story is closer to cloth than to stone: made of many passes, each one visible if you look closely at the weave.'] ] },
+{ n:7, ts:'2026-12-14T12:40:00-06:00', note:'Rewrote the closing and the proposal; inspired by Nova Wren’s forum thread “The unfinished door”.', inspired:{ who:'novawren', what:'Forum thread “The unfinished door”', thread:'t-unfinished-door' }, edits:[
+['r',8,'So here is my proposal, offered plainly: let the work stay unfinished in public. Publish the first draft of the idea, let it grow where people can watch, and date every change so that nothing is quietly lost.'],
+['r',10,'I do not know everything this will become. I do know that I would rather keep a lantern lit than close a door, and I would rather keep a loom busy than hang a finished tapestry where no one can touch it.'] ] }
+],
+comments: [
+['novawren','Reading v7, the closing finally lands. “A finished tapestry where no one can touch it” gave me chills.', '2026-12-14T12:58:00-06:00'],
+['kofiadair','Is the hundred-creator number a hard rule or does Alex still get to veto? Asking for the Creation Wall crowd.', '2026-12-13T19:10:00-06:00'],
+['inesmarlow','My lantern-and-thread animation is up on the wall. Version 4 was my favorite to work from.', '2026-12-12T08:45:00-06:00']
+]
+},
+boards: [
+{ slug:'announcements', name:'Announcements', ico:'📣', desc:'News from Alex and the mods: new versions, launches, and rules.' },
+{ slug:'article-discussions', name:'Article Discussions', ico:'📖', desc:'One auto-thread per article. Talk about the work, version by version.' },
+{ slug:'art-animation', name:'Art & Animation', ico:'🎨', desc:'Share images and loops, trade feedback, and show your process.' },
+{ slug:'writing-remixes', name:'Writing & Remixes', ico:'✍️', desc:'Remix paragraphs, write fan chapters, and workshop prose.' },
+{ slug:'collabs', name:'Collabs & Calls for Creators', ico:'🤝', desc:'Open calls, partner searches, and shared projects.' },
+{ slug:'bot-craft', name:'Bot Craft', ico:'⚙️', desc:'Prompt tips, style recipes, and how to talk to article bots.' },
+{ slug:'feedback-ideas', name:'Feedback & Ideas', ico:'💡', desc:'Tell us what to build next. Feature ideas welcome.' },
+{ slug:'introductions', name:'Introductions', ico:'👋', desc:'New here? Say hello and tell us what you love to make.' },
+{ slug:'campfire', name:'Off-Topic Campfire', ico:'🔥', desc:'Everything else: music, karate, rocks, snacks, and sacred geometry.' }
+],
+// [board, id, title, author, replies, minutesAgo, body, pinned]
+threads: [
+['announcements','t-v7','Version 7 of “The Lantern and the Loom” is live','alex',24,12,'I rewrote the closing and the proposal. The full change list is on the timeline, and the credit for the idea goes to a thread you’ll find in Article Discussions.',1],
+['announcements','t-launch','Launch Season: Founding Creator badge closes Jan 31','alex',41,2880,'Everyone who joins during launch season receives the limited Founding Creator badge. After January 31 it disappears forever.'],
+['announcements','t-rules','Community rules and the AI-use disclosure policy (draft)','selenepark',17,5400,'Please read and comment. Every submission records its tools and a human-edit declaration.'],
+['article-discussions','t-unfinished-door','The unfinished door','novawren',18,95,'Reading the v7 closing I kept thinking about the door. What if the door in the story is literally the thing we keep drawing? Proposing “the unfinished door” as a shared prompt.'],
+['article-discussions','t-ring','Do tree rings on the timeline make sense?','tobiasquill',9,420,'The v3 paragraph about tree rings. Could the timeline itself look like growth rings, one per version?'],
+['article-discussions','t-glass','Glass Orchard: which reflection is the true one?','inesmarlow',33,1300,'Chapter four ends with three reflections. I think only one belongs to the girl. Fight me.'],
+['art-animation','t-lantern-loop','Lantern drift loop (5s) with parallax','juntakeda',12,210,'Three layers of fog, one lantern, and a slow drift. Made with the animation bot, then retimed by hand.'],
+['art-animation','t-ink-aunt','Ink study: the quiet aunt','mateorios',27,780,'Brush ink, high contrast. I kept the aunt’s face as a blank space on purpose.'],
+['art-animation','t-pixel-loom','Retro pixel loom, 32 colors','hanasato',8,2600,'A loom in pixel style. Is 32 colors too many for the Retro Pixel preset?'],
+['writing-remixes','t-wolf','Remix: the wolf in my grandmother’s margins','orlafinch',15,330,'I wrote a 300-word scene from the wolf’s point of view, inspired by the margin note in v2.'],
+['writing-remixes','t-sentence','Rewrite one sentence of v7 in a different voice','dmitrivolk',22,900,'Let’s do a weekend challenge. Pick one sentence, rewrite it as noir, as scripture, as a weather report.'],
+['writing-remixes','t-river','River monologue draft, looking for beta readers','wrencalder',6,3100,'Five hundred words, from the river’s point of view. Please be kind and specific.'],
+['collabs','t-call-ch3','CALL: Illustrate chapter 3 of The Glass Orchard (3 slots left)','alex',14,150,'Open call with a Sparks reward and the Collaborator badge track. Deadline: Dec 28.'],
+['collabs','t-anim-open','Looking for an animator for a 10s loop of the lantern scene','zadieokafor',5,610,'I have the painting; I need motion. Happy to split the credit and Sparks.'],
+['collabs','t-soundscape','Anyone want to score the river story?','oskarlind',11,4200,'Ambient soundscape, 2 minutes. I can handle the first half.'],
+['bot-craft','t-prompts','Prompt recipe: “luminous” + a quoted line from the article','noorhaddad',31,260,'Quote the exact sentence you were inspired by and add one concrete object. The results are much more specific.'],
+['bot-craft','t-chatbots','Tricks for getting the article bot to compare versions','callumfrey',19,1500,'Ask “what changed between v2 and v5?” and then follow up with a paragraph number.'],
+['bot-craft','t-seed','Reusing a seed across presets, does it keep the composition?','sunnyadeyemi',7,3800,'In my tests, yes for Sacred Geometry and Cosmic, no for Watercolor.'],
+['feedback-ideas','t-timeline','Idea: play the evolution as a scrolling animation','piavasquez',29,180,'You can already step through versions. I’d love a “play the evolution” button that types and un-types between versions.'],
+['feedback-ideas','t-mobile','The mobile chatbot sheet is great, but cover the reading bar','theomarsh',4,1900,'The bottom sheet hides the reading progress. Could we pin the bar to the top?'],
+['feedback-ideas','t-sparks','What should Sparks be spendable on?','luzferreira',38,5000,'So far: premium generations, boosting collab calls, and profile cosmetics. What else?'],
+['introductions','t-hello','Hi! Marine-turned-web-dev here, drawn in by the constellation idea','embercho',10,120,'Long-time reader, first-time creator. I love geology and I want to try the animation bot.'],
+['introductions','t-newbie','New here and a bit nervous about the 100-creator thing','cassnovak',13,700,'Do I need to be an artist to count? I only write short poems.'],
+['introductions','t-greetings','Greetings from a night-shift librarian','esmelarkin',6,2400,'I love the timeline view. It feels like a card catalog that dreams.'],
+['campfire','t-music','What are you listening to while you create?','rafaelquinn',44,60,'Currently on a loop of ambient piano and rain. Please share your playlists.'],
+['campfire','t-karate','Anyone here train in martial arts? Shotokan thread','tamsinreed',16,1100,'Karate, judo, anything. How does practice carry over to your creative work?'],
+['campfire','t-geometry','Sacred geometry doodles thread','idrisbell',35,3300,'Post your compass-and-straightedge drawings. Flower of life, vesica piscis, metatron’s cube.']
+],
+detailPosts: {
+'t-unfinished-door': [
+['novawren','Reading v7, I kept thinking about the closing line. “Close a door”: what if the door in the story is literally the thing we keep drawing? I’m proposing “the unfinished door” as a shared prompt for the Creation Wall.', '2026-12-13T22:10:00-06:00', {spark:14,lantern:6,star:3}, false],
+['alex','This is the thread that shaped the v7 closing. I’m marking it as inspiration for v7. Thank you, Nova. Everyone who draws a door this week will be credited in the change log.', '2026-12-14T12:41:00-06:00', {spark:22,lantern:9,star:12}, true],
+['tobiasquill','A door that’s only drawn halfway, with light spilling around the frame? I’m on it. Do we want the loom somewhere in the frame too?', '2026-12-14T12:55:00-06:00', {spark:5,lantern:2,star:1}, false],
+['inesmarlow','I’d love a version where the door is made of threads. When you pull one, the whole frame answers (v6, ¶5).', '2026-12-14T13:02:00-06:00', {spark:8,lantern:4,star:2}, false],
+['kofiadair','Does a door-themed submission count toward the 100? Asking because I’m creator #62 and I want to know who is #63.', '2026-12-14T13:10:00-06:00', {spark:3,lantern:1,star:0}, false]
+]
+},
+replyPool: [
+'Love this. The detail in the second half is what sold it for me.',
+'Seconding this! I tried something similar last week and the results surprised me.',
+'Could you share your settings or process? I’d love to learn from it.',
+'This is exactly why I joined. Thank you for posting.',
+'Bookmarking for the weekend. Anyone want to collaborate on a follow-up?',
+'A small suggestion: try it again with one concrete object in the prompt.'
+],
+// 13 badges from the blueprint
+badges: [
+{ id:'firstlight', name:'First Light', how:'Create an account.', tier:'common', glyph:'✦', rarity:94.2 },
+{ id:'curiousmind', name:'Curious Mind', how:'Ask an article chatbot 10 questions.', tier:'common', glyph:'☾', rarity:61.3, goal:10 },
+{ id:'timetraveler', name:'Time Traveler', how:'Read 3 past versions of an article.', tier:'common', glyph:'⌛', rarity:48.7, goal:3 },
+{ id:'firstspark', name:'First Spark', how:'Have your first creation accepted.', tier:'common', glyph:'✧', rarity:33.1 },
+{ id:'storyteller', name:'Storyteller', how:'Have 10 creations accepted.', tier:'uncommon', glyph:'✎', rarity:9.8, goal:10 },
+{ id:'animator', name:'Animator', how:'Have your first animation accepted.', tier:'uncommon', glyph:'▶', rarity:14.6 },
+{ id:'guidingstar', name:'Guiding Star', how:'Help 5 newcomers (replies marked helpful).', tier:'uncommon', glyph:'☼', rarity:7.3, goal:5 },
+{ id:'collaborator', name:'Collaborator', how:'Complete 3 collab calls.', tier:'uncommon', glyph:'⚯', rarity:8.1, goal:3 },
+{ id:'muse', name:'Muse', how:'A forum post or creation of yours is marked as inspiration for an article evolution.', tier:'rare', glyph:'✺', rarity:4.2 },
+{ id:'featured', name:'Featured', how:'An author features your creation.', tier:'rare', glyph:'★', rarity:5.9 },
+{ id:'pioneer', name:'Threshold Pioneer', how:'Be among the first 10 creators on a work that reaches 100.', tier:'epic', glyph:'⚑', rarity:0.8 },
+{ id:'centurion', name:'Centurion', how:'Be the 100th creator who unlocks a work’s minting.', tier:'legendary', glyph:'♛', rarity:0.1 },
+{ id:'founding', name:'Founding Creator', how:'Join during launch season (ends Jan 31, 2027).', tier:'limited', glyph:'❂', rarity:2.4 }
+],
+badgeProgress: { storyteller:[3,10], guidingstar:[2,5], collaborator:[1,3], muse:[0,1], featured:[0,1], pioneer:[0,1], centurion:[0,1] },
+tracks: [ { name:'Reader', lvl:3, xp:640, next:900 }, { name:'Creator', lvl:2, xp:310, next:500 }, { name:'Community', lvl:1, xp:90, next:250 } ],
+sparkTx: [
+['+25','Creation accepted: “Lantern at the threshold”','2026-12-12T16:20:00-06:00'],
+['+10','Helpful reply marked in Bot Craft','2026-12-11T20:02:00-06:00'],
+['-30','Premium animation generation (10 s)','2026-12-10T18:40:00-06:00'],
+['+50','Collab call completed: “Animate the opening scene”','2026-12-08T11:15:00-06:00'],
+['+15','Inspiration credit: thread cited in v6','2026-12-01T09:05:00-06:00'],
+['+100','Featured by the author','2026-11-22T14:30:00-06:00'],
+['-20','Boosted a collab call','2026-11-18T10:00:00-06:00'],
+['+25','Creation accepted: “Thread and ember”','2026-11-09T19:45:00-06:00'],
+['+40','Founding Creator welcome bonus','2026-10-02T09:20:00-05:00']
+],
+earnRules: [['Accepted creation','+25'],['Featured by the author','+100'],['Inspiration credit in a version','+15'],['Collab call completed','+50'],['Helpful forum reply','+10']],
+spendRules: [['Premium bot generation','−10 to −30'],['Boost a collab call','−20'],['Profile cosmetics','−15 to −60']],
+royalty: [ { k:'creator', label:'Creator of the piece', pct:50, color:'#7C5CFF' }, { k:'author', label:'Original author', pct:25, color:'#FFB547' }, { k:'community', label:'Community pool (the work’s 100+ creators)', pct:15, color:'#3DD9C5' }, { k:'platform', label:'Platform', pct:10, color:'#FF6B8B' } ],
+secondaryRoyalty: 7.5,
+royaltyHistory: [['Jun','42'],['Jul','58'],['Aug','37'],['Sep','91'],['Oct','128'],['Nov','76']],
+secondarySales: [
+['Orchard #014','novawren → kofiadair','120','2026-11-30T18:12:00-06:00'],
+['Orchard #077','mateorios → theomarsh','85','2026-11-24T09:40:00-06:00'],
+['Orchard #003','selenepark → luzferreira','240','2026-11-19T21:05:00-06:00'],
+['Orchard #052','embercho → piavasquez','60','2026-11-11T13:30:00-06:00']
+],
+collabs: [
+{ t:'Illustrate chapter 3', slots:'3 of 5 slots left', deadline:'Dec 28', reward:'50 Sparks + Collaborator track' },
+{ t:'Animate the opening scene', slots:'1 of 2 slots left', deadline:'Jan 5', reward:'75 Sparks' },
+{ t:'Score the river story', slots:'open', deadline:'Jan 15', reward:'40 Sparks + credit' }
+],
+presets: ['Luminous','Ink','Watercolor','Cosmic','Retro Pixel','Sacred Geometry'],
+motions: ['Drift','Pulse','Parallax','Morph','Particle bloom'],
+writes: [
+'The door was never closed; it was only waiting for a hand.',
+'Pull one thread and the whole night answers.',
+'The wolf, in the margin: “not so bad, actually.”',
+'Every ring on the tree is a sentence somebody rewrote.',
+'We carried our own small lights into the weave.',
+'A hundred hands, one cloth, and nobody’s name missing.'
+]
+};
+
+/* ===================== helpers ===================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let _uid = 0; const uid = p => p + (++_uid);
+function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = (seed >>> 0) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const CT = 'America/Chicago';
+const fmtCT = iso => new Intl.DateTimeFormat('en-US', { timeZone: CT, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso)).replace(' at ', ', ') + ' CT';
+const fmtDate = iso => new Intl.DateTimeFormat('en-US', { timeZone: CT, month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(iso));
+const NOW = new Date(DATA.NOW).getTime();
+function relMin(m) { if (m < 1) return 'just now'; if (m < 60) return Math.round(m) + 'm ago'; if (m < 2880) return Math.round(m / 60) + 'h ago'; return Math.round(m / 1440) + 'd ago'; }
+const rel = iso => relMin((NOW - new Date(iso).getTime()) / 60000);
+const fmt = n => Number(n).toLocaleString('en-US');
+const USERS = {}; DATA.creators.forEach(c => USERS[c[0]] = { u: c[0], name: c[1], role: c[2] });
+USERS.alex = { u: 'alex', name: 'Alex', role: 'Author' }; USERS.you = { u: 'you', name: DATA.me.name, role: 'Creator' };
+const user = u => USERS[u] || { u, name: u, role: 'Creator' };
+const CREATORS = DATA.creators.map(c => c[0]);
+function avatar(u, size = 34) { const p = user(u), h = hash(u) % 360, ini = p.name.split(' ').map(x => x[0]).slice(0, 2).join('');
+return `<span class="av" title="${esc(p.name)}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .36)}px;background:linear-gradient(135deg,hsl(${h} 85% 72%),hsl(${(h + 55) % 360} 80% 62%))">${esc(ini)}</span>`; }
+const ME = DATA.me;
+const state = { sparks: ME.sparks, earned: new Set(ME.earned), articles: {}, wall: [], mint: {}, theme: 'night', cleanup: [], chatHistory: [], asked: 0 };
+DATA.articles.forEach(a => { state.articles[a.slug] = a; state.mint[a.slug] = { count: a.creators, minted: !!a.minted, orig: a.creators }; });
+const artOf = slug => DATA.articles.find(a => a.slug === slug);
+function statusOf(a) { const m = state.mint[a.slug]; if (m.minted) return 'Minted'; if (m.count >= 100) return 'Mint-eligible'; return 'Evolving'; }
+
+/* ===================== sacred geometry ===================== */
+function flower(cls = '') {
+let s = `<svg class="geo ${cls}" viewBox="0 0 600 600" aria-hidden="true">`; const R = 100, c = 300;
+const pts = [[0, 0]]; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; pts.push([Math.cos(a) * R, Math.sin(a) * R]); pts.push([Math.cos(a) * 2 * R, Math.sin(a) * 2 * R]); const b = a + Math.PI / 6; pts.push([Math.cos(b) * R * 1.732, Math.sin(b) * R * 1.732]); }
+pts.forEach(p => s += `<circle class="l" cx="${c + p[0]}" cy="${c + p[1]}" r="${R}"/>`);
+s += `<circle class="o" cx="300" cy="300" r="298"/><circle class="o" cx="300" cy="300" r="300" opacity=".4"/></svg>`; return s;
+}
+
+/* ===================== generated art (no external images) ===================== */
+function art(seed, style, o = {}) {
+const r = rng(seed * 7919 + hash(style)), id = uid('g'), P = n => Math.round(n * 10) / 10;
+let defs = '', l1 = '', l2 = '', l3 = '';
+switch (style) {
+case 'ink': {
+l1 = `<rect width="400" height="300" fill="#EFE8D6"/><circle cx="${P(90 + r() * 220)}" cy="${P(60 + r() * 80)}" r="${P(26 + r() * 26)}" fill="#FF6B8B" opacity=".85"/>`;
+for (let i = 0; i < 6; i++) { const x = r() * 400, y = 80 + r() * 200; l2 += `<path d="M${P(x)} ${P(y)} Q${P(r() * 400)} ${P(r() * 300)} ${P(r() * 400)} ${P(y + r() * 80 - 40)}" stroke="#141A2E" stroke-width="${P(2 + r() * 10)}" fill="none" stroke-linecap="round" opacity="${P(.6 + r() * .4)}"/>`; }
+for (let i = 0; i < 18; i++) l3 += `<circle cx="${P(r() * 400)}" cy="${P(r() * 300)}" r="${P(1 + r() * 3)}" fill="#141A2E" opacity=".7"/>`; break; }
+case 'watercolor': {
+const cols = ['#3DD9C5', '#7C5CFF', '#FF6B8B', '#FFB547'];
+l1 = `<rect width="400" height="300" fill="#F6F0E2"/>`;
+for (let i = 0; i < 6; i++) l2 += `<circle cx="${P(r() * 400)}" cy="${P(r() * 300)}" r="${P(50 + r() * 90)}" fill="${cols[Math.floor(r() * 4)]}" opacity="${P(.22 + r() * .2)}"/>`;
+for (let i = 0; i < 5; i++) l3 += `<ellipse cx="${P(r() * 400)}" cy="${P(r() * 300)}" rx="${P(20 + r() * 50)}" ry="${P(10 + r() * 30)}" fill="${cols[Math.floor(r() * 4)]}" opacity=".3"/>`; break; }
+case 'cosmic': {
+defs = `<linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset="1" stop-color="#2a1a5e"/></linearGradient><radialGradient id="${id}b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFB547"/><stop offset=".55" stop-color="#7C5CFF"/><stop offset="1" stop-color="#141A2E"/></radialGradient>`;
+l1 = `<rect width="400" height="300" fill="url(#${id}a)"/>`;
+for (let i = 0; i < 46; i++) l1 += `<circle cx="${P(r() * 400)}" cy="${P(r() * 300)}" r="${P(.4 + r() * 1.3)}" fill="#F4F1E8" opacity="${P(.3 + r() * .7)}"/>`;
+const cx = 120 + r() * 160, cy = 100 + r() * 100, pr = 34 + r() * 30;
+l2 = `<circle cx="${P(cx)}" cy="${P(cy)}" r="${P(pr)}" fill="url(#${id}b)"/><ellipse cx="${P(cx)}" cy="${P(cy)}" rx="${P(pr * 1.8)}" ry="${P(pr * .35)}" fill="none" stroke="#3DD9C5" stroke-width="2" opacity=".8" transform="rotate(${P(-20 + r() * 40)} ${P(cx)} ${P(cy)})"/>`;
+for (let i = 0; i < 6; i++) l3 += `<path d="M${P(r() * 400)} ${P(r() * 300)}l3 0 0 3 0 -3 -3 0 3 0 0 -3z" stroke="#F4F1E8" stroke-width="2" fill="none"/>`; break; }
+case 'pixel': {
+const pal = ['#7C5CFF', '#3DD9C5', '#FFB547', '#FF6B8B', '#F4F1E8'];
+l1 = `<rect width="400" height="300" fill="#141A2E"/>`;
+for (let y = 0; y < 15; y++) for (let x = 0; x < 10; x++) if (r() < .46) { const c = pal[Math.floor(r() * pal.length)]; const g = y < 5 ? 'l1' : (y < 10 ? 'l2' : 'l3'); const cell = `<rect x="${x * 20}" y="${y * 20}" width="20" height="20" fill="${c}"/><rect x="${(19 - x) * 20}" y="${y * 20}" width="20" height="20" fill="${c}"/>`; if (g === 'l1') l1 += cell; else if (g === 'l2') l2 += cell; else l3 += cell; }
+break; }
+case 'sacred': {
+defs = `<radialGradient id="${id}a" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2a1a5e"/><stop offset="1" stop-color="#0B0E1A"/></radialGradient>`;
+l1 = `<rect width="400" height="300" fill="url(#${id}a)"/>`; const R = 34 + r() * 14, rot = r() * 60;
+l2 = `<g transform="rotate(${P(rot)} 200 150)">`; l2 += `<circle cx="200" cy="150" r="${P(R)}" fill="none" stroke="#FFB547" stroke-width="1.4"/>`;
+for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; l2 += `<circle cx="${P(200 + Math.cos(a) * R)}" cy="${P(150 + Math.sin(a) * R)}" r="${P(R)}" fill="none" stroke="#3DD9C5" stroke-width="1.2" opacity=".9"/><circle cx="${P(200 + Math.cos(a + .5236) * R * 1.732)}" cy="${P(150 + Math.sin(a + .5236) * R * 1.732)}" r="${P(R)}" fill="none" stroke="#7C5CFF" stroke-width="1.2" opacity=".8"/>`; }
+l2 += `</g>`; let hx = ''; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; hx += `${P(200 + Math.cos(a) * R * 3.1)},${P(150 + Math.sin(a) * R * 3.1)} `; }
+l3 = `<polygon points="${hx}" fill="none" stroke="#F4F1E8" stroke-width="1" opacity=".55"/><circle cx="200" cy="150" r="4" fill="#FFB547"/>`; break; }
+default: { // luminous
+defs = `<radialGradient id="${id}a" cx="${Math.round(30 + r() * 40)}%" cy="${Math.round(25 + r() * 35)}%" r="85%"><stop offset="0" stop-color="#FFB547" stop-opacity=".95"/><stop offset=".38" stop-color="#7C5CFF" stop-opacity=".85"/><stop offset="1" stop-color="#0B0E1A"/></radialGradient>`;
+l1 = `<rect width="400" height="300" fill="url(#${id}a)"/>`;
+for (let i = 0; i < 7; i++) l2 += `<circle cx="${P(r() * 400)}" cy="${P(r() * 300)}" r="${P(20 + r() * 60)}" fill="${r() < .5 ? '#3DD9C5' : '#FF6B8B'}" opacity="${P(.1 + r() * .2)}"/>`;
+for (let i = 0; i < 16; i++) l3 += `<circle cx="${P(r() * 400)}" cy="${P(r() * 300)}" r="${P(.8 + r() * 2.2)}" fill="#F4F1E8" opacity="${P(.5 + r() * .5)}"/>`; }
+}
+return `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(o.alt || style + ' generated artwork')}"><defs>${defs}</defs><g class="l1">${l1}</g><g class="l2">${l2}</g><g class="l3">${l3}</g></svg>`;
+}
+const STYLE_KEYS = ['luminous', 'ink', 'watercolor', 'cosmic', 'pixel', 'sacred'];
+const styleKey = n => ({ 'Luminous': 'luminous', 'Ink': 'ink', 'Watercolor': 'watercolor', 'Cosmic': 'cosmic', 'Retro Pixel': 'pixel', 'Sacred Geometry': 'sacred' }[n] || 'luminous');
+
+/* creation wall mock (24 items) */
+(function () {
+const r = rng(99); const arts = DATA.articles;
+for (let i = 0; i < 24; i++) {
+const a = i < 10 ? arts[0] : arts[Math.floor(r() * arts.length)];
+const type = i % 5 === 3 ? 'writing' : (i % 4 === 1 ? 'animation' : 'image');
+state.wall.push({ id: 'c' + i, article: a.slug, title: a.title, ver: 1 + Math.floor(r() * a.v), by: CREATORS[(i * 7) % 30], type, style: STYLE_KEYS[(i + Math.floor(r() * 3)) % 6], seed: 100 + i * 13, likes: Math.floor(5 + r() * 190), ts: new Date(NOW - (i * 5 + 1) * 3600000 * (1 + r())).toISOString(), featured: i % 7 === 2, text: DATA.writes[i % DATA.writes.length], anim: i % 2 });
+}
+})();
+function wallTile(c) {
+const tag = c.type === 'animation' ? '▶ loop' : (c.type === 'writing' ? '✎ remix' : '◩ image');
+const cap = `<div class="cap"><span>${esc(user(c.by).name)} · v${c.ver}</span><span>♥ ${c.likes}</span></div>`;
+const rib = c.featured ? '<span class="ribbon">Featured by author</span>' : '';
+if (c.type === 'writing') return `<article class="tile write">${rib}<span class="ty" style="position:static;display:inline-block;margin-bottom:10px">${tag}</span><div>“${esc(c.text)}”</div><span class="by">${esc(user(c.by).name)} · v${c.ver} · ♥ ${c.likes}</span></article>`;
+return `<article class="tile ${c.type === 'animation' ? 'anim p' + c.anim : ''}"><span class="ty">${tag}</span>${rib}${art(c.seed, c.style, { alt: (c.title || 'Creation') + ' by ' + user(c.by).name })}${cap}</article>`;
+}
+const wallGrid = items => `<div class="wall">${items.map(wallTile).join('')}</div>`;
+
+/* ===================== rings, gems, donut ===================== */
+function ring(pct, size = 96, label, o = {}) {
+const sw = o.sw || 9, rr = (size - sw) / 2, c = 2 * Math.PI * rr, id = uid('rg'), done = pct >= 100;
+const stroke = done ? '#FFB547' : `url(#${id})`;
+return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label || pct + '%')}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#3DD9C5"/></linearGradient></defs><circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${rr}" stroke-width="${sw}"/><circle class="fg" data-pct="${o.still ? '' : Math.min(pct, 100)}" data-c="${c}" cx="${size / 2}" cy="${size / 2}" r="${rr}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${c}" stroke-dashoffset="${o.still ? c * (1 - Math.min(pct, 100) / 100) : c}"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${o.fs || Math.round(size / 4.2)}">${esc(o.text != null ? o.text : Math.round(pct))}</text></svg>`;
+}
+function animateRings(root = document) {
+const els = $$('.ring .fg', root).filter(e => e.dataset.pct !== ''); const go = el => { const c = +el.dataset.c, p = +el.dataset.pct; el.style.strokeDashoffset = c * (1 - p / 100); };
+if (!('IntersectionObserver' in window)) return els.forEach(go);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target); io.unobserve(e.target); } }), { threshold: .2 });
+els.forEach(e => io.observe(e)); setTimeout(() => els.forEach(go), 1800);
+}
+const TIER = { common: ['#F4F6FB', '#8D93A8'], uncommon: ['#8FF5E6', '#14877B'], rare: ['#C3B2FF', '#4B2FC9'], epic: ['#FFD98F', '#D9701A'], limited: ['#FFB0C2', '#C23358'] };
+function gem(b, earned = true) {
+const id = uid('gm'), t = b.tier; let stops;
+if (t === 'legendary') stops = '<stop offset="0" stop-color="#FF6B8B"/><stop offset=".33" stop-color="#FFB547"/><stop offset=".66" stop-color="#3DD9C5"/><stop offset="1" stop-color="#7C5CFF"/>';
+else stops = `<stop offset="0" stop-color="${TIER[t][0]}"/><stop offset="1" stop-color="${TIER[t][1]}"/>`;
+const hex = (r, cx = 60, cy = 60) => [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 3 * k - Math.PI / 2; return (cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r).toFixed(1); }).join(' ');
+return `<svg class="gem t-${t}" viewBox="0 0 120 120" role="img" aria-label="${esc(b.name)} badge, ${t} tier"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${stops}</linearGradient></defs>
+<circle cx="60" cy="60" r="57" fill="none" stroke="${t === 'limited' ? '#FF6B8B' : '#A9B0C7'}" stroke-width=".8" stroke-dasharray="2 5" opacity=".7"/>
+<polygon points="${hex(52)}" fill="url(#${id})" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+<polygon points="${hex(40)}" fill="rgba(11,14,26,.22)" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>
+<path d="M60 8 L104 34 L60 60 Z" fill="#fff" opacity=".22"/><path d="M60 60 L16 86 L60 112 Z" fill="#000" opacity=".12"/>
+<circle cx="60" cy="60" r="22" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>
+<text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-size="34" fill="#0B0E1A" font-family="'Segoe UI Symbol','Noto Sans Symbols2','Inter',sans-serif">${b.glyph}</text></svg>`;
+}
+const badgeById = id => DATA.badges.find(b => b.id === id);
+function donut(split, size = 220) {
+const r = 70, C = 2 * Math.PI * r; let off = 0, s = `<svg class="donut" viewBox="0 0 200 200" role="img" aria-label="Royalty split: ${split.map(x => x.pct + '% ' + x.k).join(', ')}"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="70" fill="none" stroke="var(--mist)" stroke-width="26" opacity=".35"/>`;
+split.forEach(x => { const len = C * x.pct / 100; s += `<circle class="seg" data-k="${x.k}" cx="100" cy="100" r="${r}" fill="none" stroke="${x.color}" stroke-width="26" stroke-dasharray="${len - 2} ${C - len + 2}" stroke-dashoffset="${-off}"><title>${x.label}: ${x.pct}%</title></circle>`; off += len; });
+return s + `</g><text x="100" y="92" text-anchor="middle" font-family="var(--f-head)" font-size="26" fill="var(--starlight)">7.5%</text><text x="100" y="112" text-anchor="middle" font-family="var(--f-ui)" font-size="10" fill="var(--dim)">secondary royalty</text></svg>`;
+}
+
+/* ===================== constellation ===================== */
+const _cons = {};
+function consData(seed) {
+if (_cons[seed]) return _cons[seed]; const r = rng(seed * 131 + 7); const pts = []; let minD = 44, tries = 0;
+while (pts.length < 100 && tries < 60000) { tries++; const p = { x: 36 + r() * 728, y: 32 + r() * 356 }; if (pts.every(q => (q.x - p.x) ** 2 + (q.y - p.y) ** 2 >= minD * minD)) pts.push(p); if (tries % 3000 === 0) minD -= 2; }
+const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y); let start = 0, best = 1e9; pts.forEach((p, i) => { const k = d(p, { x: 400, y: 210 }); if (k < best) { best = k; start = i; } });
+const used = [pts[start]], rest = pts.filter((_, i) => i !== start), order = [{ ...pts[start], parent: -1 }];
+while (rest.length) { let bi = 0, bj = 0, bd = 1e9; rest.forEach((p, i) => used.forEach((q, j) => { const k = d(p, q); if (k < bd) { bd = k; bi = i; bj = j; } })); const p = rest.splice(bi, 1)[0]; order.push({ ...p, parent: bj }); used.push(p); }
+const extra = []; order.forEach((p, i) => { if (i < 3) return; let bj = -1, bd = 1e9; for (let j = 0; j < i; j++) { if (j === p.parent) continue; const k = d(p, order[j]); if (k < bd) { bd = k; bj = j; } } if (bj >= 0 && bd < 92 && r() < .45) extra.push([i, bj]); });
+return _cons[seed] = { pts: order, extra };
+}
+function constSVG(seed, count, o = {}) {
+const { pts, extra } = consData(seed), n = Math.min(count, 100), done = count >= 100; let ln = '', st = '';
+for (let i = 1; i < n; i++) { const a = pts[i], b = pts[a.parent]; ln += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${done ? '#FFB547' : '#3DD9C5'}" stroke-opacity="${done ? .75 : .55}" stroke-width="1.3"/>`; }
+extra.forEach(([i, j]) => { if (i < n) ln += `<line x1="${pts[i].x.toFixed(1)}" y1="${pts[i].y.toFixed(1)}" x2="${pts[j].x.toFixed(1)}" y2="${pts[j].y.toFixed(1)}" stroke="#7C5CFF" stroke-opacity=".5" stroke-width="1"/>`; });
+pts.forEach((p, i) => { const lit = i < n, nm = user(CREATORS[i % 30]).name; const isNew = o.newIdx === i;
+st += lit ? `<circle class="star ${isNew ? 'new' : ''}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(i % 7 === 0 ? 5.2 : 3.6)}" fill="${done ? '#FFD98F' : (isNew ? '#FFB547' : '#F4F1E8')}"><title>Creator #${i + 1}: ${esc(nm)}</title></circle><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="${done ? '#FFB547' : '#3DD9C5'}" opacity=".13"/>`
+: `<circle class="star" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="var(--dim)" opacity=".4"><title>Open seat #${i + 1}</title></circle>`; });
+const halo = done ? `<g opacity=".5" stroke="#FFB547" fill="none"><circle cx="400" cy="210" r="196" stroke-width="1.2" stroke-dasharray="6 6"/><circle cx="400" cy="210" r="206" stroke-width=".8"/><polygon points="400,20 565,115 565,305 400,400 235,305 235,115" stroke-width="1"/></g>` : '';
+return `<svg viewBox="0 0 800 420" role="img" aria-label="Constellation of ${n} of 100 creators">${halo}${ln}${st}</svg>`;
+}
+
+/* ===================== diff ===================== */
+function lcs(a, b, eq) { const n = a.length, m = b.length, dp = []; for (let i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = eq(a[i], b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+const ops = []; let i = 0, j = 0; while (i < n && j < m) { if (eq(a[i], b[j])) { ops.push(['=', a[i], b[j]]); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push(['-', a[i++]]); } else { ops.push(['+', b[j++]]); } }
+while (i < n) ops.push(['-', a[i++]]); while (j < m) ops.push(['+', b[j++]]); return ops; }
+function wordDiff(a, b) { const ops = lcs(a.split(/\s+/), b.split(/\s+/), (x, y) => x === y), segs = [];
+ops.forEach(o => { const t = o[0] === '=' ? '=' : o[0], w = o[1]; const last = segs[segs.length - 1]; if (last && last.t === t) last.w.push(w); else segs.push({ t, w: [w] }); });
+return segs.map(s => s.t === '=' ? esc(s.w.join(' ')) : `<span class="${s.t === '+' ? 'ins' : 'del'}">${esc(s.w.join(' '))}</span>`).join(' '); }
+function diffParas(prev, cur) {
+const ops = lcs(prev, cur, (a, b) => a === b), out = []; let dels = [], adds = [], idx = 0;
+const flush = () => { const k = Math.min(dels.length, adds.length);
+for (let i = 0; i < k; i++) out.push({ cls: '', p: ++idx, html: wordDiff(dels[i], adds[i]) });
+for (let i = k; i < adds.length; i++) out.push({ cls: 'newp', p: ++idx, html: `<span class="ins">${esc(adds[i])}</span>` });
+for (let i = k; i < dels.length; i++) out.push({ cls: 'delp', p: 0, html: `<span class="del">${esc(dels[i])}</span>` });
+dels = []; adds = []; };
+ops.forEach(o => { if (o[0] === '-') dels.push(o[1]); else if (o[0] === '+') adds.push(o[1]); else { flush(); out.push({ cls: '', p: ++idx, html: esc(o[1]) }); } }); flush(); return out;
+}
+function buildVersions() { const S = DATA.sample; let cur = S.base.slice(), out = [];
+S.versions.forEach(v => { const prev = out.length ? out[out.length - 1].paras : [];
+v.edits.forEach(e => { if (e[0] === 'r') cur[e[1]] = e[2]; else if (e[0] === 'i') cur.splice(e[1], 0, e[2]); else cur.splice(e[1], 1); });
+const paras = cur.slice(), words = paras.join(' ').split(/\s+/).length, pw = prev.length ? prev.join(' ').split(/\s+/).length : 0;
+out.push({ ...v, paras, words, delta: prev.length ? words - pw : words, prevParas: prev }); });
+return out; }
+const VERS = buildVersions();
+
+/* ===================== toasts + fx ===================== */
+function toast(html, cls = '', ms = 4600) { const t = document.createElement('div'); t.className = 'toast ' + cls; t.innerHTML = html; $('#toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 450); }, ms); return t; }
+function badgeToast(id) { const b = badgeById(id); if (!b) return; toast(`${gem(b)}<div><small class="mono" style="color:var(--ember-t)">BADGE UNLOCKED</small><b>${esc(b.name)}</b><span class="small dim">${esc(b.how)}</span></div>`, 'badge', 6000); }
+function earn(id) { if (state.earned.has(id)) return false; state.earned.add(id); badgeToast(id); return true; }
+function addSparks(n, why) { state.sparks += n; (state.tx = state.tx || []).unshift([(n > 0 ? '+' : '') + n, why || 'Reward', DATA.NOW]); updateSparkPill(); if (why) toast(`<span style="font-size:1.4rem;color:var(--ember)">✦</span><div><b>${n > 0 ? '+' : ''}${n} Sparks</b><span class="small dim">${esc(why)}</span></div>`); }
+function updateSparkPill() { const el = $('#sparkpill'); if (el) el.textContent = '✦ ' + fmt(state.sparks); }
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+let fxParts = [], fxRaf = 0;
+function burst(cx, cy) {
+if (REDUCED.matches) return; const c = $('#fx'), x = c.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2); c.width = innerWidth * d; c.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0);
+const cols = ['#FFB547', '#3DD9C5', '#7C5CFF', '#FF6B8B', '#F4F1E8'];
+for (let i = 0; i < 160; i++) { const a = Math.random() * 6.283, s = 2 + Math.random() * 9; fxParts.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, life: 1, r: 2 + Math.random() * 4, c: cols[i % 5], rot: Math.random() * 6 }); }
+if (fxRaf) return; const tick = () => { x.clearRect(0, 0, innerWidth, innerHeight);
+fxParts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .12; p.vx *= .985; p.life -= .011; p.rot += .15; x.globalAlpha = Math.max(p.life, 0); x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.beginPath(); for (let k = 0; k < 8; k++) { const rr = k % 2 ? p.r * .45 : p.r * 1.6, a = k * Math.PI / 4; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fill(); x.restore(); });
+fxParts = fxParts.filter(p => p.life > 0); if (fxParts.length) fxRaf = requestAnimationFrame(tick); else { fxRaf = 0; x.clearRect(0, 0, innerWidth, innerHeight); } };
+fxRaf = requestAnimationFrame(tick);
+}
+
+/* ===================== animated constellation background ===================== */
+function initBG() {
+const c = $('#bg'), x = c.getContext('2d'); let w = 0, h = 0, pts = [];
+function size() { const d = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+const n = Math.min(120, Math.floor(w * h / 12000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .2, vy: (Math.random() - .5) * .2, r: Math.random() * 1.3 + .4, t: Math.random() * 6.28 })); draw(); }
+function draw(step) {
+x.clearRect(0, 0, w, h); const day = document.documentElement.dataset.theme === 'day', dot = day ? '90,70,200' : '244,241,232', ln = day ? '124,92,255' : '110,150,255';
+for (let i = 0; i < pts.length; i++) { const p = pts[i]; if (step) { p.x += p.vx; p.y += p.vy; p.t += .02; if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10; if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10; }
+for (let j = i + 1; j < pts.length; j++) { const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, dd = dx * dx + dy * dy; if (dd < 11500) { x.strokeStyle = `rgba(${ln},${((1 - dd / 11500) * (day ? .22 : .28)).toFixed(3)})`; x.lineWidth = 1; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); } }
+x.fillStyle = `rgba(${dot},${((day ? .35 : .5) + Math.sin(p.t) * .3).toFixed(2)})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
+}
+function loop() { if (!REDUCED.matches && !document.hidden) draw(true); requestAnimationFrame(loop); }
+addEventListener('resize', size); REDUCED.addEventListener && REDUCED.addEventListener('change', () => draw()); size(); window.__redrawBG = () => draw(); requestAnimationFrame(loop);
+}
+
+/* ===================== router ===================== */
+const NAV = [['home', 'Home'], ['library', 'Library'], ['studio', 'Studio'], ['forum', 'Forum'], ['badges', 'Badges'], ['mint', 'Mint'], ['wallet', 'Wallet']];
+const ROUTES = {};
+function parseHash() { const h = location.hash.replace(/^#\/?/, ''); const [path, qs] = h.split('?'); return { parts: path.split('/').filter(Boolean), q: new URLSearchParams(qs || '') }; }
+function setNav(name) { const key = name === 'article' ? 'library' : name; $('#mainnav').innerHTML = NAV.map(n => `<a href="#/${n[0]}" class="${n[0] === key ? 'on' : ''}" ${n[0] === key ? 'aria-current="page"' : ''}>${n[1]}</a>`).join(''); }
+function route(keep) {
+state.cleanup.forEach(f => { try { f(); } catch (e) { } }); state.cleanup = [];
+const { parts, q } = parseHash(), name = parts[0] || 'home', fn = ROUTES[name] || ROUTES.home, y = scrollY;
+const view = $('#view'); const out = fn(parts.slice(1), q);
+view.className = ''; view.innerHTML = out.html; void view.offsetWidth; view.className = 'view-in';
+setNav(name); document.title = (out.title ? out.title + ' · ' : '') + '[Smart Alex] — Every story keeps growing'; $('#mainnav').classList.remove('open');
+if (out.after) out.after(); animateRings(view); updateFab(); if (keep) scrollTo(0, y); else scrollTo(0, 0);
+}
+const crumbs = items => `<div class="crumbs">${items.map(i => i[1] ? `<a href="${i[1]}">${i[0]}</a>` : `<span>${i[0]}</span>`).join(' / ')}</div>`;
+
+/* ===================== shared cards ===================== */
+function acard(a, o = {}) {
+const m = state.mint[a.slug], st = statusOf(a), pc = st === 'Minted' ? 'aurora' : (st === 'Mint-eligible' ? 'ember' : 'tide');
+return `<a class="glass card acard" href="#/article/${a.slug}"><div class="cover">${art(a.seed, a.style, { alt: 'Cover art for ' + a.title })}</div><div class="body">
+<div class="row between" style="margin-bottom:6px"><span class="pill ${pc}">${st}</span><span class="live"><span class="dot"></span> updated ${rel(a.updated)}</span></div>
+<h3>${esc(a.title)}</h3><p>${esc(a.blurb)}</p>
+<div class="row between"><div class="meta"><span>Alex</span><span>·</span><span>${a.read} min</span><span class="mono" style="color:var(--tide-t)">v${a.v}</span><span title="Has its own chatbot">💬</span></div>
+<div class="row" style="gap:6px" title="${m.count} of 100 creators">${ring(m.count, 40, m.count + ' of 100 creators', { sw: 4, text: Math.min(m.count, 100), fs: 11 })}</div></div></div></a>`;
+}
+const threadsOf = b => DATA.threads.filter(t => t[0] === b);
+const threadRow = t => `<a class="th" href="#/forum/${t[0]}/${t[1]}">${avatar(t[3], 36)}<div><b>${t[7] ? '📌 ' : ''}${esc(t[2])}</b><div class="sub">by ${esc(user(t[3]).name)} · <span class="pill">${esc(DATA.boards.find(b => b.slug === t[0]).name)}</span> ${user(t[3]).role !== 'Creator' ? `<span class="pill ember">${user(t[3]).role}</span>` : ''}</div></div><span class="rep small dim">💬 ${t[4]}</span><span class="when mono dim">${relMin(t[5])}</span></a>`;
+
+/* ===================== HOME ===================== */
+ROUTES.home = () => {
+const living = [...DATA.articles].sort((a, b) => new Date(b.updated) - new Date(a.updated));
+const race = DATA.articles.filter(a => !state.mint[a.slug].minted).sort((a, b) => state.mint[b.slug].count - state.mint[a.slug].count).slice(0, 4);
+const hot = [...DATA.threads].sort((a, b) => b[4] - a[4]).slice(0, 5);
+const steps = [['📖', 'Read', 'Open an essay and travel through every timestamped version. Nothing is ever deleted.'], ['💬', 'Talk', 'Each article has its own chatbot that knows every version and cites where it learned things.'], ['🎨', 'Create', 'Use the image and animation bots, write remixes, and add your work to the Creation Wall.'], ['✦', 'Share in it', 'Earn Sparks and badges. At 100 creators a work can be minted, with royalties for everyone who built it.']];
+const html = `
+<section class="hero"><div class="wrap"><div class="grid" style="grid-template-columns:1.1fr .9fr;align-items:center;gap:40px" id="herogrid">
+<div style="position:relative;z-index:2"><span class="eyebrow">A living creative home</span>
+<h1>Stories that <span class="gradtext">keep growing.</span></h1>
+<p class="lead">${esc(DATA.mission.short)}</p>
+<div class="row"><a class="btn primary" href="#/library">Start reading →</a><a class="btn" href="#/studio">Become a creator</a></div>
+<div class="stats"><div><b>${DATA.articles.length}</b><span>living works</span></div><div><b>${VERS.length}</b><span>versions of one essay</span></div><div><b>${fmt(DATA.articles.reduce((s, a) => s + state.mint[a.slug].count, 0))}</b><span>creator contributions</span></div></div></div>
+<div class="glass pad" style="position:relative;z-index:2"><div class="row between small" style="margin-bottom:6px"><span class="mono dim">LIVE CONSTELLATION</span><span class="pill tide">The Lantern and the Loom</span></div><div class="constel" id="herocons">${constSVG(1, state.mint['the-lantern-and-the-loom'].count)}</div><div class="row between small"><span><b>${state.mint['the-lantern-and-the-loom'].count}</b> of 100 creators</span><a href="#/mint">See the threshold →</a></div></div>
+</div></div>${flower()}</section>
+<section class="section" style="padding-top:20px" id="mission"><div class="wrap"><div class="glass mission"><span class="eyebrow">Our mission</span><div class="short gradtext" style="display:block">${esc(DATA.mission.short)}</div><p class="full">${esc(DATA.mission.full)}</p></div>
+<div class="values" style="margin-top:18px">${DATA.mission.values.map((v, i) => `<div class="glass v card"><span class="mono" style="color:var(--ember-t)">0${i + 1} ${v.g}</span><b>${v.t}</b><span>${v.d}</span></div>`).join('')}</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Living now</span><h2>Recently evolved</h2></div><a class="btn sm" href="#/library">See the library →</a></div>
+<div class="grid g3">${living.map(a => acard(a)).join('')}</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Threshold race</span><h2>Closing in on 100 creators</h2></div><p>At 100 distinct creators a work can be minted. These are the closest.</p></div>
+<div class="race">${race.map(a => { const c = state.mint[a.slug].count; return `<a class="glass card rc" href="#/mint/${a.slug}" style="color:inherit;text-decoration:none">${ring(c, 92, c + ' of 100 creators', { text: c, fs: 24 })}<div><h4 style="margin:0 0 4px">${esc(a.title)}</h4><div class="mono dim">${c} / 100 creators</div><div class="small" style="color:var(--ember-t);margin-top:4px">${100 - c} to go</div></div></a>`; }).join('')}</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">How it works</span><h2>Read → Talk → Create → Share in it</h2></div></div>
+<div class="grid g4 steps">${steps.map((s, i) => `<div class="glass step card"><div class="ic">${s[0]}</div><span class="n">STEP 0${i + 1}</span><h3>${s[1]}</h3><p class="dim small" style="margin:0">${s[2]}</p></div>`).join('')}</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Fresh from the Creation Walls</span><h2>Made by readers</h2></div><a class="btn sm" href="#/studio">Add yours →</a></div>${wallGrid(state.wall.slice(0, 8))}</div></section>
+<section class="section"><div class="wrap grid" style="grid-template-columns:1.4fr 1fr;gap:24px" id="pulsegrid"><div><div class="section-head"><div><span class="eyebrow">Forum pulse</span><h2>Hottest threads</h2></div><a class="btn sm" href="#/forum">Open the forum →</a></div><div class="glass threads">${hot.map(threadRow).join('')}</div></div>
+<div><div class="section-head"><div><span class="eyebrow">Badge spotlight</span><h2>Muse</h2></div></div><div class="glass pad" style="text-align:center">${gem(badgeById('muse'))}<span class="tier rare">rare</span><p class="dim small" style="margin:12px 0">${esc(badgeById('muse').how)}</p><div class="small dim">Recently earned by</div><div class="avs" style="justify-content:center;margin:8px 0">${['novawren', 'inesmarlow', 'kofiadair', 'orlafinch', 'noorhaddad'].map(u => avatar(u, 36)).join('')}</div><a class="btn sm" href="#/badges">All badges →</a></div></div></section>`;
+return { html, title: 'Home', after() { const apply = () => { const g = $('#herogrid'), p = $('#pulsegrid'); if (!g) return; const n = innerWidth < 900; g.style.gridTemplateColumns = n ? '1fr' : '1.1fr .9fr'; p.style.gridTemplateColumns = n ? '1fr' : '1.4fr 1fr'; }; apply(); addEventListener('resize', apply); state.cleanup.push(() => removeEventListener('resize', apply)); } };
+};
+
+/* ===================== LIBRARY ===================== */
+const lib = { q: '', status: 'All', sort: 'newest', view: 'grid' };
+function libList() {
+let l = DATA.articles.filter(a => (lib.status === 'All' || statusOf(a) === lib.status) && (!lib.q || (a.title + a.tags.join(' ') + a.blurb + 'alex').toLowerCase().includes(lib.q.toLowerCase())));
+const s = { newest: (a, b) => new Date(b.updated) - new Date(a.updated), evolved: (a, b) => b.v - a.v, creators: (a, b) => state.mint[b.slug].count - state.mint[a.slug].count }[lib.sort]; l.sort(s);
+return l.length ? l.map(a => acard(a)).join('') : '<div class="empty" style="grid-column:1/-1">No works match. Try clearing the filters.</div>';
+}
+ROUTES.library = () => ({ title: 'Library', html: `<div class="wrap"><div class="page-head"><span class="eyebrow">Library</span><h1 style="font-size:clamp(2rem,5vw,3.4rem)">Every essay, still evolving</h1><p class="lead">Six living works. Each has a version timeline, its own chatbot, and a Creation Wall.</p></div>
+<div class="filters"><input id="libq" data-on="libq" placeholder="Search title, tags, author…" aria-label="Search library" value="${esc(lib.q)}">
+${['All', 'Evolving', 'Mint-eligible', 'Minted'].map(s => `<button class="chip ${lib.status === s ? 'on' : ''}" data-act="libstatus" data-arg="${s}">${s}</button>`).join('')}
+<select data-on="libsort" aria-label="Sort"><option value="newest">Newest</option><option value="evolved" ${lib.sort === 'evolved' ? 'selected' : ''}>Most evolved</option><option value="creators" ${lib.sort === 'creators' ? 'selected' : ''}>Most creators</option></select>
+<span style="flex:1"></span><button class="chip ${lib.view === 'grid' ? 'on' : ''}" data-act="libview" data-arg="grid">▦ Grid</button><button class="chip ${lib.view === 'list' ? 'on' : ''}" data-act="libview" data-arg="list">☰ List</button></div>
+<div class="grid g3 ${lib.view === 'list' ? 'list' : ''}" id="libgrid">${libList()}</div></div>` });
+function libRefresh() { const g = $('#libgrid'); if (g) { g.className = 'grid g3 ' + (lib.view === 'list' ? 'list' : ''); g.innerHTML = libList(); } $$('[data-act=libstatus]').forEach(b => b.classList.toggle('on', b.dataset.arg === lib.status)); $$('[data-act=libview]').forEach(b => b.classList.toggle('on', b.dataset.arg === lib.view)); }
+
+/* ===================== ARTICLE ===================== */
+const AV = { v: 7, diff: false, playing: null };
+function cite(n, p) { return `<button class="cite" data-act="cite" data-arg="${n}:${p}" title="Jump to version ${n}, paragraph ${p}">v${n} · ¶${p}</button>`; }
+const firstSentence = t => (t.match(/^.*?[.!?”](?=\s|$)/) || [t])[0];
+function readerHTML() {
+const a = artOf(DATA.sample.slug), v = VERS[AV.v - 1], latest = AV.v === VERS.length, showDiff = AV.diff && AV.v > 1;
+let prose;
+if (showDiff) prose = diffParas(v.prevParas, v.paras).map(o => `<p class="${o.cls}" ${o.p ? 'data-p="' + o.p + '"' : ''}>${o.html}</p>`).join('');
+else prose = v.paras.map((p, i) => `<p data-p="${i + 1}">${esc(p)}</p>`).join('');
+const insp = v.inspired ? ` Inspired by <a href="#/forum/article-discussions/${v.inspired.thread}">${esc(v.inspired.what)}</a> (${esc(user(v.inspired.who).name)}).` : '';
+return `<div class="prog"><i id="prog"></i></div>
+<span class="eyebrow">Essay · ${a.tags.join(' · ')}</span><h1>${esc(a.title)}</h1><div class="sub">${esc(a.sub)}</div>
+<div class="byline">${avatar('alex', 36)}<div><b>Alex</b><div class="mono dim" id="vline">Version ${AV.v} of ${VERS.length} · evolved ${fmtCT(v.ts)}</div></div>${latest ? '<span class="live"><span class="dot"></span> just evolved</span>' : ''}<span style="flex:1"></span><span class="pill">${a.read} min read</span></div>
+<div class="vbar"><button class="switch ${AV.diff ? 'on' : ''}" role="switch" aria-checked="${AV.diff}" data-act="diff"><span class="tr"></span>Show changes</button>
+<span class="legend ${AV.diff ? '' : 'hide'}"><span class="ins" style="background:rgba(61,217,197,.2);box-shadow:0 1px 0 var(--tide);padding:0 4px">added</span> <span style="color:var(--rose-t);text-decoration:line-through;padding:0 4px">removed</span> <span class="dim">vs v${Math.max(AV.v - 1, 1)}</span></span>
+<span style="flex:1"></span><span class="mono dim">${v.words} words · <span class="wd ${v.delta >= 0 ? 'pos' : 'neg'}">${v.delta >= 0 ? '+' : ''}${v.delta}</span></span>
+<button class="btn sm" data-act="copylink" title="Copy permalink">🔗 <span class="mono">?v=${AV.v}</span></button></div>
+${latest ? '' : `<div class="vnote old-banner">You’re reading <b>version ${AV.v}</b>, an earlier draft. <button class="btn sm" data-act="ver" data-arg="${VERS.length}" style="margin-left:6px">Jump to latest (v${VERS.length})</button></div>`}
+<div class="vnote"><b class="mono">v${AV.v}</b> · <span class="dim">author’s note:</span> ${esc(v.note)}${insp}${AV.v === 1 ? ` <span class="dim">(first version, so there is nothing to compare yet.)</span>` : ''}</div>
+<div class="prose ${showDiff ? 'diff-on' : ''}" id="prose">${prose}</div>`;
+}
+function timelineHTML() {
+return VERS.slice().reverse().map(v => `<li class="${v.n === AV.v ? 'sel' : ''}" style="--g:${(0.25 + 0.75 * (v.n / VERS.length)).toFixed(2)}"><span class="orb"></span><button data-act="ver" data-arg="${v.n}" aria-label="Version ${v.n}, ${fmtCT(v.ts)}" ${v.n === AV.v ? 'aria-current="true"' : ''}><span class="vn">v${v.n}</span> <span class="wd ${v.delta >= 0 ? 'pos' : 'neg'}">${v.n === 1 ? '' : (v.delta >= 0 ? '+' : '') + v.delta}</span><span class="ts">${fmtCT(v.ts)}</span><span class="nt">${esc(v.note)}</span></button></li>`).join('');
+}
+function botHTML() {
+const b = DATA.sample.bot;
+return `<header><div class="bot-av" aria-hidden="true">✦</div><div style="flex:1;min-width:0"><div class="nm">${b.name}</div><div class="ps">${esc(b.title)}<br>${esc(b.persona)}</div></div><button class="iconbtn" data-act="chat" aria-label="Collapse chatbot" title="Collapse">✕</button></header>
+<div class="know"><span>Knows versions 1 to ${VERS.length}</span><span>● Member · unlimited</span></div>
+<div class="msgs" id="msgs" aria-live="polite">${state.chatHistory.length ? state.chatHistory.join('') : chatMsg('bot', `Hello, I’m ${b.name}. I’ve read every version of this essay, v1 to v${VERS.length}, and I can tell you what changed, when, and why. <br><span class="small dim">I just learned something new in <b>v7</b> (${fmtCT(VERS[6].ts)}).</span>`)}</div>
+<div class="starters" id="starters">${b.starters.map(s => `<button class="chip" data-act="ask" data-arg="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+<form id="chatform" autocomplete="off"><input id="chatin" placeholder="Ask ${b.name} about this essay…" aria-label="Message the article chatbot"><button class="btn primary sm" type="submit">Send</button></form><div class="quota">Mock replies from keyword rules · no real AI</div>`;
+}
+const chatMsg = (who, html) => `<div class="msg ${who}">${html}</div>`;
+function botReply(q) {
+const s = q.toLowerCase(), vs = [...s.matchAll(/\bv(?:ersion)?\s*(\d)\b/g)].map(m => +m[1]).filter(n => n >= 1 && n <= VERS.length), L = VERS.length;
+const quote = (n, p) => `<q>“${esc(firstSentence(VERS[n - 1].paras[p - 1]))}” ${cite(n, p)}</q>`;
+if (/selected passage/.test(s)) return null;
+if (vs.length >= 2 && /chang|differ|between|evolv|edit|compare/.test(s)) { let a = Math.min(vs[0], vs[1]), b = Math.max(vs[0], vs[1]); if (a === b) b = Math.min(a + 1, L);
+const items = VERS.slice(a, b).map(v => `<li><b>v${v.n}</b> (${fmtDate(v.ts)}): ${esc(v.note)} <span class="mono">${v.delta >= 0 ? '+' : ''}${v.delta} words</span></li>`).join(''); const tot = VERS[b - 1].words - VERS[a - 1].words;
+return `Between <b>v${a}</b> and <b>v${b}</b> the essay moved like this:<ul style="margin:8px 0;padding-left:18px">${items}</ul>Net change: <b>${tot >= 0 ? '+' : ''}${tot} words</b>. Turn on <i>Show changes</i> and open ${cite(b, 1)} to see it highlighted.`; }
+if (/original|first draft|at first|beginning|began|v1\b|earliest/.test(s) || (vs.length === 1 && vs[0] === 1)) return `In <b>v1</b> (${fmtDate(VERS[0].ts)}) the essay opened plainly:${quote(1, 1)} It already had the loom and the lantern, but no margin-notes memory, no timestamps, and no hundred-creator idea. Those came later.`;
+if (vs.length === 1) { const v = VERS[vs[0] - 1]; return `<b>v${v.n}</b> was published ${fmtCT(v.ts)}. Author’s note: <i>${esc(v.note)}</i> That version has ${v.words} words (${v.delta >= 0 ? '+' : ''}${v.delta}). Open ${cite(v.n, 1)} to read it.`; }
+if (/latest|recent|newest|just|what.*new|last (change|update)/.test(s)) return `The latest is <b>v${L}</b>, evolved ${fmtCT(VERS[L - 1].ts)}: <i>${esc(VERS[L - 1].note)}</i> Here is the new closing:${quote(L, VERS[L - 1].paras.length)}`;
+if (/lantern/.test(s)) return `The lantern is the writer’s light: it doesn’t make the road, it only shows a few steps of it. First appears in v1:${quote(1, 5)} The closing of v${L} still comes back to it:${quote(L, VERS[L - 1].paras.length)}`;
+if (/loom|cloth|thread|weave/.test(s)) return `The loom stands for patience and many hands. In <b>v6</b> the author added the line “Pull one thread and you will feel the whole cloth answer.”${quote(6, 5)}`;
+if (/hundred|100|mint|nft|threshold|royalt|sparks|token/.test(s)) return `The number appears first in <b>v5</b> (${fmtDate(VERS[4].ts)}):${quote(5, 10)} In the product, a work becomes mint-eligible once 100 distinct creators have each had something accepted. Right now this essay has <b>${state.mint[DATA.sample.slug].count} of 100</b>. <a href="#/mint/${DATA.sample.slug}">See the threshold →</a>`;
+if (/image|draw|illustrat|animat|create|prompt|idea|paint|art/.test(s)) return `Here are three prompts rooted in the text:<ul style="margin:8px 0;padding-left:18px"><li>A lantern held by someone you can’t see, lighting only three steps (${cite(1, 5)}).</li><li>A door drawn half open, made of threads (${cite(L, 11)}).</li><li>Tree rings that each contain a rewritten sentence (${cite(3, 7)}).</li></ul><a class="btn sm" href="#/studio?from=${DATA.sample.slug}&v=${AV.v}">Create from this →</a>`;
+if (/margin|grandmother|wolf/.test(s)) return `That memory arrived in <b>v2</b>:${quote(2, 4)}`;
+if (/theme|about|mean|summar|point|why/.test(s)) return `The essay argues that a story is closer to cloth than stone: a work that stays unfinished in public, keeps every earlier draft, and credits the readers who add threads. Its turning points are the rings of v3, reader credit in v4, and the hundred-creator idea in v5.${quote(3, 7)}`;
+if (/who|author|wrote|alex/.test(s)) return `Alex wrote and keeps evolving this essay. I’m only its voice: I stay in character, never invent facts about the text, and cite the version when I quote.`;
+if (/^(hi|hello|hey|yo)\b/.test(s)) return `Hello again. Try asking what changed between two versions, such as “what changed between v3 and v6?”`;
+return `I only know this essay, so I can’t answer that. I can tell you what changed between versions, quote the original, or suggest something to create. Try one of the starter questions above. ${cite(1, 1)}`;
+}
+function sendChat(text) {
+text = (text || '').trim(); if (!text) return; const box = $('#msgs'); if (!box) return;
+const add = (who, html) => { state.chatHistory.push(chatMsg(who, html)); box.insertAdjacentHTML('beforeend', chatMsg(who, html)); box.scrollTop = box.scrollHeight; };
+add('me', esc(text)); const t = document.createElement('div'); t.className = 'msg bot typing'; t.innerHTML = '<i></i><i></i><i></i>'; t.setAttribute('aria-label', 'Lumen is typing'); box.appendChild(t); box.scrollTop = box.scrollHeight;
+let html = botReply(text);
+if (html === null) { const sel = text.replace(/^.*?:\s*/, '').replace(/[“”"]/g, '').trim(); let first = 0, par = 0; VERS.forEach(v => { if (!first) v.paras.forEach((p, i) => { if (!first && p.includes(sel.slice(0, 60))) { first = v.n; par = i + 1; } }); });
+const cur = VERS[AV.v - 1].paras.findIndex(p => p.includes(sel.slice(0, 60))) + 1;
+html = first ? `That passage first appeared in <b>v${first}</b> (${fmtDate(VERS[first - 1].ts)}, ${cite(first, par)}). In the version you’re reading it sits at ${cur ? cite(AV.v, cur) : 'a paragraph that was later rewritten'}. It’s about how the work stays open: the writer holds a light, and readers bring their own.` : `I can’t find that exact wording in any version, so I won’t guess. Try selecting a whole sentence.`; }
+state.asked++; setTimeout(() => { t.remove(); add('bot', html); if (state.asked >= 10) earn('curiousmind'); }, REDUCED.matches ? 100 : 900 + Math.random() * 500);
+}
+function setVersion(n, o = {}) {
+AV.v = n; const r = $('#reader'); if (!r) return; r.innerHTML = readerHTML(); $('#tlist').innerHTML = timelineHTML();
+try { history.replaceState(null, '', '#/article/' + DATA.sample.slug + '?v=' + n + (AV.diff ? '&diff=1' : '')); } catch (e) { }
+bindProgress(); if (o.p) setTimeout(() => { const el = $(`#prose p[data-p="${o.p}"]`); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); } }, 60);
+if (n < VERS.length) { state.seen = state.seen || new Set(); state.seen.add(n); if (state.seen.size >= 3) earn('timetraveler'); }
+}
+function bindProgress() { const upd = () => { const p = $('#prose'), b = $('#prog'); if (!p || !b) return; const r = p.getBoundingClientRect(), tot = r.height - innerHeight * .5; b.style.width = Math.max(0, Math.min(100, (-r.top + innerHeight * .3) / Math.max(tot, 1) * 100)) + '%'; }; if (!state._prog) { state._prog = true; } window.__upd = upd; upd(); }
+ROUTES.article = (parts, q) => {
+const slug = parts[0] || DATA.sample.slug, a = artOf(slug);
+if (!a) return { title: 'Not found', html: `<div class="wrap section"><div class="empty">That work doesn’t exist. <a href="#/library">Back to the library</a></div></div>` };
+const m = state.mint[a.slug];
+if (!a.full) return { title: a.title, html: `<div class="wrap" style="padding-top:28px">${crumbs([['Library', '#/library'], [a.title]])}<div class="glass" style="overflow:hidden"><div class="cover" style="aspect-ratio:21/7;border-radius:0">${art(a.seed, a.style)}</div><div class="pad" style="padding:28px"><span class="eyebrow">${a.tags.join(' · ')}</span><h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(a.title)}</h1><p class="dim" style="font:italic 1.15rem var(--f-body)">${esc(a.sub)}</p><p>${esc(a.blurb)}</p><div class="row"><span class="pill tide">v${a.v}</span><span class="pill">updated ${fmtCT(a.updated)}</span><span class="pill ember">${m.count} of 100 creators</span></div><div class="callout" style="margin:20px 0">In this prototype only <b>The Lantern and the Loom</b> has full mock text, versions, and a chatbot. Every work has the same structure in the real site.</div><div class="row"><a class="btn primary" href="#/article/the-lantern-and-the-loom">Open the sample article →</a><a class="btn" href="#/mint/${a.slug}">View threshold</a></div></div></div></div>` };
+AV.v = Math.min(VERS.length, Math.max(1, +q.get('v') || VERS.length)); AV.diff = q.get('diff') === '1';
+const wall = state.wall.filter(c => c.article === a.slug).slice(0, 8), contrib = CREATORS.slice(0, 14);
+const related = DATA.articles.filter(x => x.slug !== a.slug).slice(0, 3);
+const html = `<div class="wrap">${crumbs([['Library', '#/library'], [a.title]])}
+<div class="art-layout" id="artlayout">
+<aside class="glass rail" aria-label="Version timeline"><h4>Version timeline</h4><ul class="tl" id="tlist">${timelineHTML()}</ul><button class="btn sm" data-act="play" id="playbtn" style="margin-top:6px;width:100%;justify-content:center">▶ Play the evolution</button></aside>
+<article class="glass reader" id="reader" aria-label="Article reader">${readerHTML()}</article>
+<aside class="glass chat" id="chat" aria-label="Article chatbot">${botHTML()}</aside>
+</div>
+<div class="below">
+<section><div class="section-head"><div><span class="eyebrow">Creation Wall</span><h2>Made from this essay</h2></div><div class="row"><a class="btn sm" href="#/studio">See all</a><a class="btn primary sm" href="#/studio?from=${a.slug}&v=${AV.v}">✦ Create from this</a></div></div>${wallGrid(wall)}</section>
+<section class="glass pad" style="padding:26px"><div class="grid" style="grid-template-columns:auto 1fr;gap:26px;align-items:center" id="thr"><div id="thrring">${ring(m.count, 110, m.count + ' of 100 creators', { text: m.count, fs: 30 })}</div><div><span class="eyebrow">Creator threshold</span><h3 style="margin-bottom:6px"><span id="thrcount">${m.count}</span> of 100 creators have contributed.</h3><p class="dim" style="margin-bottom:12px">At 100, this work can be minted.</p><div class="bar ember" role="progressbar" aria-valuenow="${m.count}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(m.count, 100)}%"></i></div><div class="row" style="margin-top:14px"><div class="avs">${contrib.map(u => avatar(u, 32)).join('')}</div><span class="small dim">+ ${Math.max(m.count - 14, 0)} more</span><span style="flex:1"></span><a class="btn sm" href="#/mint/${a.slug}">Open the mint page →</a></div></div></div></section>
+<section><div class="section-head"><div><span class="eyebrow">Discussion</span><h2>What readers are saying</h2></div><a class="btn sm" href="#/forum/article-discussions/t-unfinished-door">Open the forum thread →</a></div><div class="glass pad">${DATA.sample.comments.map(c => `<div class="cm">${avatar(c[0], 38)}<div><b>${esc(user(c[0]).name)}</b> <span class="mono dim">${rel(c[2])}</span><div>${esc(c[1])}</div></div></div>`).join('')}</div></section>
+<section><div class="section-head"><div><span class="eyebrow">Related works</span><h2>Keep exploring</h2></div></div><div class="grid g3">${related.map(r => acard(r)).join('')}</div></section>
+</div></div><div class="askpop" id="askpop"><button class="btn ember sm" data-act="askSel">✦ Ask about this</button></div>`;
+return { html, title: a.title, after() {
+const lay = $('#artlayout'); if (innerWidth <= 1100) $('#chat').classList.remove('open');
+$('#chatform').addEventListener('submit', e => { e.preventDefault(); const i = $('#chatin'); sendChat(i.value); i.value = ''; });
+bindProgress(); const sc = () => window.__upd && window.__upd(); addEventListener('scroll', sc, { passive: true }); state.cleanup.push(() => { removeEventListener('scroll', sc); clearInterval(AV.playing); AV.playing = null; });
+const up = e => { const sel = getSelection(), t = sel && sel.toString().trim(), pop = $('#askpop'); if (!pop) return; if (t && t.length > 12 && $('#prose') && $('#prose').contains(sel.anchorNode)) { const r = sel.getRangeAt(0).getBoundingClientRect(); pop.style.display = 'block'; pop.style.left = Math.max(8, Math.min(innerWidth - 160, r.left + r.width / 2 - 70)) + 'px'; pop.style.top = Math.max(70, r.top - 44) + 'px'; state.sel = t; } else pop.style.display = 'none'; };
+document.addEventListener('mouseup', up); document.addEventListener('keyup', up); state.cleanup.push(() => { document.removeEventListener('mouseup', up); document.removeEventListener('keyup', up); });
+const box = $('#msgs'); box.scrollTop = box.scrollHeight;
+} };
+};
+
+/* ===================== STUDIO ===================== */
+const studio = { tab: 'image', style: 'Luminous', ratio: '4:3', prompt: '', art: 'the-lantern-and-the-loom', ver: 7, pass: 0, results: [], sel: -1, busy: false, motion: 'Drift', dur: 5, loop: true, human: false, wf: 'all', asrc: null, contributed: {} };
+const passOpts = () => studio.art === DATA.sample.slug ? VERS[studio.ver - 1].paras.map((p, i) => `¶${i + 1} — ${p.slice(0, 46)}…`) : ['Whole work'];
+function studioImage() {
+const a = artOf(studio.art), maxV = a.v;
+const res = studio.busy ? '<div class="conj" role="status"><span class="dim">Conjuring four variations…</span></div>'
+: (studio.results.length ? `<div class="results">${studio.results.map((r, i) => `<button class="res ${i === studio.sel ? 'sel' : ''}" data-act="spick" data-arg="${i}" aria-pressed="${i === studio.sel}" aria-label="Variation ${i + 1}">${art(r.seed, r.style, { alt: 'Variation ' + (i + 1) })}</button>`).join('')}</div>`
+: `<div class="empty"><div><div style="font-size:2.4rem;margin-bottom:8px">✧</div>Describe what you see, pick a style, and press Generate.<br><span class="small">Mock output: placeholder art is drawn with SVG, no AI call.</span></div></div>`);
+return `<div class="studio"><div class="glass pad"><label class="f" for="sprompt" style="margin-top:0">Prompt</label><textarea id="sprompt" data-on="sprompt" rows="4" placeholder="A lantern held by someone we can’t see, lighting only three steps of the road…">${esc(studio.prompt)}</textarea>
+<label class="f">Inspired by</label><select data-on="sart" aria-label="Article">${DATA.articles.map(x => `<option value="${x.slug}" ${x.slug === studio.art ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select>
+<div class="grid g2" style="gap:10px;margin-top:8px"><select data-on="sver" aria-label="Version">${Array.from({ length: maxV }, (_, i) => `<option value="${i + 1}" ${i + 1 === studio.ver ? 'selected' : ''}>Version ${i + 1}</option>`).join('')}</select><select data-on="spass" aria-label="Passage">${passOpts().map((p, i) => `<option value="${i}" ${i === studio.pass ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
+<label class="f">Style preset</label><div class="styles">${DATA.presets.map(p => `<button class="chip ${p === studio.style ? 'on' : ''}" data-act="sstyle" data-arg="${p}">${p}</button>`).join('')}</div>
+<label class="f">Aspect ratio</label><select data-on="sratio" aria-label="Aspect ratio">${['4:3', '1:1', '16:9', '9:16'].map(r => `<option ${r === studio.ratio ? 'selected' : ''}>${r}</option>`).join('')}</select>
+<button class="btn primary" style="width:100%;justify-content:center;margin-top:18px" data-act="sgen" ${studio.busy ? 'disabled' : ''}>✦ Generate 4 variations</button></div>
+<div><div class="glass pad">${res}<div class="row" style="margin-top:16px"><label class="row small" style="gap:8px;cursor:pointer"><input type="checkbox" style="width:auto" data-on="shuman" ${studio.human ? 'checked' : ''}> I declare I edited or directed this by hand (human-edit declaration)</label></div>
+<div class="row" style="margin-top:12px"><button class="btn ember" data-act="ssubmit" ${studio.sel < 0 ? 'disabled' : ''}>Submit to Creation Wall</button><button class="btn" data-act="sanim" ${studio.sel < 0 ? 'disabled' : ''}>Animate this →</button></div>
+<p class="tiny dim" style="margin:12px 0 0">Every submission records creator, article, version, prompt, tools used, timestamp, and the human-edit declaration.</p></div></div></div>`;
+}
+const animSrc = () => studio.sel >= 0 && studio.results[studio.sel] ? studio.results[studio.sel] : { seed: 4242, style: styleKey(studio.style) };
+function stageHTML() {
+const cls = { 'Drift': 'a-drift', 'Pulse': 'a-pulse', 'Parallax': 'a-parallax', 'Morph': 'a-morph', 'Particle bloom': 'a-bloom' }[studio.motion], r = rng(5), src = animSrc();
+const bl = Array.from({ length: 24 }, (_, i) => { const a = r() * 6.283, d = 60 + r() * 150; return `<i style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d)}px;animation-delay:${(i * .11).toFixed(2)}s;--c:${['#FFB547', '#3DD9C5', '#FF6B8B', '#7C5CFF'][i % 4]}"></i>`; }).join('');
+return `<div class="stage ${cls}" style="--dur:${studio.dur}s;--it:${studio.loop ? 'infinite' : '1'}" role="img" aria-label="${studio.motion} animation preview">${art(src.seed, src.style)}<div class="bl">${bl}</div></div><div class="tlbar go" style="--dur:${studio.dur}s;--it:${studio.loop ? 'infinite' : '1'}"><i></i></div>`;
+}
+function studioAnim() {
+return `<div class="studio"><div class="glass pad"><label class="f" style="margin-top:0">Source</label><p class="small dim" style="margin:0 0 6px">${studio.sel >= 0 ? 'Using your selected image variation.' : 'No image selected, so a sample ' + studio.style + ' piece is used. Generate an image first to animate your own.'}</p>
+<label class="f">Motion preset</label><div class="styles">${DATA.motions.map(p => `<button class="chip ${p === studio.motion ? 'on' : ''}" data-act="smotion" data-arg="${p}">${p}</button>`).join('')}</div>
+<label class="f">Duration</label><div class="styles">${[3, 5, 10].map(d => `<button class="chip ${d === studio.dur ? 'on' : ''}" data-act="sdur" data-arg="${d}">${d} s</button>`).join('')}</div>
+<div class="row" style="margin-top:16px"><button class="switch ${studio.loop ? 'on' : ''}" role="switch" aria-checked="${studio.loop}" data-act="sloop"><span class="tr"></span>Loop</button></div>
+<label class="f">Style of source</label><div class="styles">${DATA.presets.map(p => `<button class="chip ${p === studio.style ? 'on' : ''}" data-act="sstyle2" data-arg="${p}">${p}</button>`).join('')}</div></div>
+<div><div class="glass pad"><div id="stagewrap">${stageHTML()}</div><div class="row between" style="margin-top:14px"><span class="mono dim">${studio.motion} · ${studio.dur}s · ${studio.loop ? 'loop' : 'once'}</span><div class="row"><button class="btn sm" data-act="sreplay">↻ Replay</button><button class="btn ember sm" data-act="ssubmitanim">Submit to Creation Wall</button></div></div><p class="tiny dim" style="margin:12px 0 0">Preview is a CSS animation. The real bot would export MP4/WebM/GIF.</p></div></div></div>`;
+}
+function studioWall() {
+const f = studio.wf, items = state.wall.filter(c => f === 'all' || c.type === f).slice(0, 16);
+return `<div class="row" style="margin-bottom:18px">${[['all', 'All'], ['image', 'Images'], ['animation', 'Animations'], ['writing', 'Remixes']].map(x => `<button class="chip ${f === x[0] ? 'on' : ''}" data-act="swall" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div>${wallGrid(items)}`;
+}
+function studioBody() { return studio.tab === 'image' ? studioImage() : (studio.tab === 'anim' ? studioAnim() : studioWall()); }
+function studioRender() { const b = $('#sbody'); if (!b) return; b.innerHTML = studioBody(); $$('#stabs button').forEach(x => x.classList.toggle('on', x.dataset.arg === studio.tab)); }
+function submitCreation(type) {
+const src = type === 'animation' ? animSrc() : studio.results[studio.sel], a = artOf(studio.art); if (!src) return;
+const c = { id: 'c' + Date.now(), article: studio.art, title: a.title, ver: studio.ver, by: 'you', type, style: src.style, seed: src.seed, likes: 0, ts: DATA.NOW, featured: false, anim: studio.motion === 'Pulse' ? 1 : 0, mine: true, prompt: studio.prompt };
+state.wall.unshift(c); addSparks(25, 'Submitted to the Creation Wall (pending review, mock)'); earn('firstspark');
+const m = state.mint[studio.art]; if (!studio.contributed[studio.art] && m.count < 100) { studio.contributed[studio.art] = 1; m.count++; setTimeout(() => toast(`<span style="font-size:1.3rem">★</span><div><b>You’re creator #${m.count}</b><span class="small dim">for “${esc(a.title)}”</span></div>`), 700); if (m.count === 100) setTimeout(() => celebrate(studio.art), 1400); }
+studio.tab = 'wall'; studio.wf = 'all'; studioRender();
+}
+ROUTES.studio = (parts, q) => {
+if (q.get('from') && artOf(q.get('from'))) { studio.art = q.get('from'); studio.ver = Math.min(+q.get('v') || 7, artOf(studio.art).v); studio.pass = 0; studio.tab = 'image'; if (!studio.prompt) studio.prompt = 'Inspired by “' + artOf(studio.art).title + '” (v' + studio.ver + '): '; }
+const stats = [['Drafts', 2], ['Submitted', state.wall.filter(c => c.mine).length + 3], ['Accepted', 7], ['Featured', 1]];
+return { title: 'Studio', html: `<div class="wrap"><div class="page-head"><span class="eyebrow">Creator Studio</span><h1 style="font-size:clamp(2rem,5vw,3.4rem)">Make something from the story</h1><p class="lead">Image and animation bots, seeded with the article and version you pick. Everything you submit is credited and timestamped.</p></div>
+<div class="grid g4 s2" style="margin-bottom:26px">${stats.map(s => `<div class="glass pad"><div class="dim small">${s[0]}</div><div style="font:600 1.8rem var(--f-head)">${s[1]}</div></div>`).join('')}<div class="glass pad"><div class="dim small">Sparks</div><div style="font:600 1.8rem var(--f-head);color:var(--ember-t)">✦ <span id="studsparks">${fmt(state.sparks)}</span></div></div></div>
+<div class="tabs" id="stabs" role="tablist"><button data-act="stab" data-arg="image" role="tab" class="${studio.tab === 'image' ? 'on' : ''}">🎨 Image Bot</button><button data-act="stab" data-arg="anim" role="tab" class="${studio.tab === 'anim' ? 'on' : ''}">🎞 Animation Bot</button><button data-act="stab" data-arg="wall" role="tab" class="${studio.tab === 'wall' ? 'on' : ''}">🖼 Creation Wall</button></div>
+<div id="sbody">${studioBody()}</div>
+<section class="section"><div class="section-head"><div><span class="eyebrow">Open calls</span><h2>Collabs for creators</h2></div><a class="btn sm" href="#/forum/collabs">Collabs board →</a></div><div class="grid g3">${DATA.collabs.map(c => `<div class="glass pad card"><h3>${c.t}</h3><div class="meta" style="margin-bottom:12px"><span class="pill tide">${c.slots}</span><span class="pill">Due ${c.deadline}</span></div><p class="dim small">Reward: ${c.reward}</p><button class="btn sm" data-act="joincollab" data-arg="${esc(c.t)}">Join this call</button></div>`).join('')}</div></section></div>` };
+};
+
+/* ===================== FORUM ===================== */
+const reacts = {}, replies = {};
+const REACT_K = [['spark', '✦'], ['lantern', '🏮'], ['star', '★']];
+function boardStats(b) { const t = threadsOf(b.slug); return { n: t.length, posts: t.reduce((s, x) => s + x[4] + 1, 0), last: Math.min(...t.map(x => x[5])) }; }
+function postsOf(t) {
+const det = DATA.detailPosts[t[1]];
+if (det) return det.map(p => ({ by: p[0], body: p[1], ts: p[2], r: p[3], insp: p[4] })).concat(replies[t[1]] || []);
+const out = [{ by: t[3], body: t[6], ts: new Date(NOW - t[5] * 60000 - t[4] * 600000).toISOString(), r: { spark: 3 + t[4] % 9, lantern: t[4] % 5, star: t[4] % 3 } }];
+const k = Math.min(t[4], 4), h = hash(t[1]); for (let i = 0; i < k; i++) out.push({ by: CREATORS[(h + i * 7) % 30], body: DATA.replyPool[(h + i) % DATA.replyPool.length], ts: new Date(NOW - (t[5] + (k - i) * 25) * 60000).toISOString(), r: { spark: (h + i) % 7, lantern: (h + i) % 3, star: 0 } });
+return out.concat((replies[t[1]] || []));
+}
+function postHTML(t, p, i) {
+const u = user(p.by), pin = DATA.badges[(hash(p.by) % 3)], rk = `${t[1]}|${i}`;
+return `<div class="post"><div>${avatar(p.by, 48)}</div><div><div class="row" style="gap:8px;margin-bottom:6px"><b>${esc(u.name)}</b>${u.role !== 'Creator' ? `<span class="pill ember">${u.role}</span>` : ''}<span class="pill" title="Pinned badge: ${pin.name}">${pin.glyph} ${pin.name}</span><span class="mono dim">${fmtCT(p.ts)}</span></div>
+<div class="body">${esc(p.body)}</div>
+${p.insp ? `<div class="vnote" style="margin:12px 0 0"><span class="pill tide">✦ Inspiration</span> Credited in <a href="#/article/the-lantern-and-the-loom?v=7">v7 of The Lantern and the Loom</a>. Muse badge awarded.</div>` : ''}
+<div class="row" style="margin-top:12px;gap:4px">${REACT_K.map(k => { const on = reacts[rk + '|' + k[0]]; return `<button class="react ${on ? 'on' : ''}" data-act="react" data-arg="${rk}|${k[0]}" aria-pressed="${!!on}">${k[1]} ${(p.r[k[0]] || 0) + (on ? 1 : 0)}</button>`; }).join('')}
+<button class="react" data-act="quote">❝ Quote</button><button class="react" data-act="inspire" data-arg="${esc(u.name)}" title="Author and moderators only (mock)">✦ Mark as inspiration</button></div></div></div>`;
+}
+ROUTES.forum = (parts) => {
+const [bs, tid] = parts, board = DATA.boards.find(b => b.slug === bs);
+const presence = `<span class="pill tide"><span class="dot"></span> 12 creators here now</span>`;
+if (board && tid) { const t = DATA.threads.find(x => x[1] === tid && x[0] === bs); if (t) { const ps = postsOf(t);
+return { title: t[2], html: `<div class="wrap" style="padding-top:28px">${crumbs([['Forum', '#/forum'], [board.name, '#/forum/' + bs], [esc(t[2])]])}<div class="row between" style="margin-bottom:14px"><div><span class="pill">${board.name}</span><h1 style="font-size:clamp(1.6rem,4vw,2.6rem);margin-top:10px">${esc(t[2])}</h1></div>${presence}</div>
+<div class="glass" id="posts">${ps.map((p, i) => postHTML(t, p, i)).join('')}</div>
+<div class="glass pad" style="margin-top:20px"><label class="f" for="replybox" style="margin-top:0">Reply as ${esc(ME.name)}</label><textarea id="replybox" rows="3" placeholder="Add to the conversation… (@mentions, images, and embeds in the real site)"></textarea><div class="row" style="margin-top:12px"><button class="btn primary" data-act="postreply" data-arg="${t[1]}">Post reply</button><span class="small dim">Your reply earns Sparks if another member marks it helpful.</span></div></div></div>` }; } }
+if (board) { const th = threadsOf(bs);
+return { title: board.name, html: `<div class="wrap" style="padding-top:28px">${crumbs([['Forum', '#/forum'], [board.name]])}<div class="row between" style="margin-bottom:18px"><div><h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">${board.ico} ${board.name}</h1><p class="dim" style="margin:0">${board.desc}</p></div><div class="row">${presence}<button class="btn primary sm" data-act="newthread">+ New thread</button></div></div><div class="glass threads">${th.map(threadRow).join('')}</div>
+<div class="row" style="margin-top:18px;gap:8px"><span class="dim small">Other boards:</span>${DATA.boards.filter(b => b.slug !== bs).map(b => `<a class="chip" href="#/forum/${b.slug}">${b.name}</a>`).join('')}</div></div>` }; }
+return { title: 'Forum', html: `<div class="wrap"><div class="page-head"><div class="row between"><span class="eyebrow">Creative Forum</span>${presence}</div><h1 style="font-size:clamp(2rem,5vw,3.4rem)">Nine boards, one campfire</h1><p class="lead">Talk about the work, share what you made, find collaborators, and mark the posts that inspire the next version.</p></div>
+<div class="boards">${DATA.boards.map(b => { const s = boardStats(b); return `<a class="glass card board" href="#/forum/${b.slug}"><div class="ico">${b.ico}</div><h3>${b.name}</h3><p>${b.desc}</p><div class="meta"><span>${s.n} threads</span><span>·</span><span>${fmt(s.posts)} posts</span><span>·</span><span class="mono" style="color:var(--tide-t)">active ${relMin(s.last)}</span></div></a>`; }).join('')}</div>
+<section class="section"><div class="section-head"><div><span class="eyebrow">Hot right now</span><h2>Latest threads</h2></div></div><div class="glass threads">${[...DATA.threads].sort((a, b) => a[5] - b[5]).slice(0, 6).map(threadRow).join('')}</div></section></div>` };
+};
+
+/* ===================== BADGES ===================== */
+const bf = { tier: 'all', st: 'all' };
+function badgeCard(b) {
+const e = state.earned.has(b.id), pr = DATA.badgeProgress[b.id], pct = pr ? Math.round(pr[0] / pr[1] * 100) : 0;
+return `<div class="glass bd card ${e ? '' : 'locked'}"><span class="state ${e ? '' : 'dim'}" style="color:${e ? 'var(--tide-t)' : ''}">${e ? '✓ Earned' : '🔒 Locked'}</span>${gem(b, e)}<h4>${b.name}</h4><span class="tier ${b.tier}">${b.tier}</span><p class="how" style="margin-top:12px">${esc(b.how)}</p>
+${!e && pr ? `<div class="bar" style="height:8px" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><div class="tiny mono dim" style="margin-top:4px">${pr[0]} / ${pr[1]}</div>` : `<div class="tiny mono dim">${b.rarity}% of members${e ? ' · you’re one' : ''}</div>`}</div>`;
+}
+function badgeGrid() { const l = DATA.badges.filter(b => (bf.tier === 'all' || b.tier === bf.tier) && (bf.st === 'all' || (bf.st === 'earned') === state.earned.has(b.id))); return l.length ? l.map(badgeCard).join('') : '<div class="empty" style="grid-column:1/-1">Nothing here yet.</div>'; }
+ROUTES.badges = () => ({ title: 'Badges', html: `<div class="wrap"><div class="page-head"><span class="eyebrow">Badges & accomplishments</span><h1 style="font-size:clamp(2rem,5vw,3.4rem)">Collect the constellation</h1><p class="lead">Thirteen badges across five tiers. Rarity shows the share of members who hold each one.</p></div>
+<div class="glass pad" style="margin-bottom:24px"><div class="row between"><div><b style="font:600 1.5rem var(--f-head)"><span id="earncount">${state.earned.size}</span> of ${DATA.badges.length} earned</b><div class="small dim">Badges can be pinned to your profile and shown beside your forum name.</div></div><button class="btn ember" data-act="simach">✦ Simulate an achievement</button></div></div>
+<div class="grid g3" style="margin-bottom:28px">${DATA.tracks.map(t => `<div class="glass pad xp"><div class="row between"><b>${t.name} · Level ${t.lvl}</b><span class="mono dim">${t.xp} / ${t.next} XP</span></div><div class="bar" style="height:10px"><i style="width:${Math.round(t.xp / t.next * 100)}%"></i></div></div>`).join('')}</div>
+<div class="filters"><span class="dim small">Tier</span>${['all', 'common', 'uncommon', 'rare', 'epic', 'legendary', 'limited'].map(t => `<button class="chip ${bf.tier === t ? 'on' : ''}" data-act="btier" data-arg="${t}">${t}</button>`).join('')}<span style="width:12px"></span>${['all', 'earned', 'locked'].map(t => `<button class="chip ${bf.st === t ? 'on' : ''}" data-act="bst" data-arg="${t}">${t}</button>`).join('')}</div>
+<div class="badges" id="badgegrid">${badgeGrid()}</div></div>` });
+
+/* ===================== MINT ===================== */
+const mintUI = { slug: 'the-lantern-and-the-loom', sale: 1000, optin: {} };
+const num = n => (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+function saleCalc(p) { const roy = p * DATA.secondaryRoyalty / 100; return `<div class="small dim">Secondary sale of <b>${num(p)}</b> mock units × ${DATA.secondaryRoyalty}% = <b style="color:var(--ember-t)">${num(roy)}</b> royalty, split:</div><ul class="legend-r">${DATA.royalty.map(x => `<li><span><span class="sw" style="background:${x.color}"></span>${x.k.charAt(0).toUpperCase() + x.k.slice(1)}</span><b class="mono">${num(roy * x.pct / 100)}</b></li>`).join('')}</ul>`; }
+function mintBody(slug, newIdx) {
+const a = artOf(slug), m = state.mint[slug], n = m.count, mode = m.minted ? 'minted' : (n >= 100 ? 'eligible' : 'locked');
+const banner = { locked: `<div class="status-banner locked"><span style="font-size:1.8rem">🔒</span><div><b>Locked · ${100 - n} more creators to go</b><div class="small dim">Minting unlocks only when 100 distinct creators have each had a creation accepted. Community before commerce.</div></div></div>`,
+eligible: `<div class="status-banner eligible"><span style="font-size:1.8rem">✦</span><div><b>This work has reached its creator community!</b><div class="small dim">Author and admin are notified. Creators now opt in which pieces join the collection.</div></div></div>`,
+minted: `<div class="status-banner minted"><span style="font-size:1.8rem">💎</span><div><b>Minted · the collection is live</b><div class="small dim">Minted Nov 2, 2026, 6:05 PM CT on a mock chain. Royalties flow to every creator on each resale.</div></div></div>` }[mode];
+const people = CREATORS.slice(0, 12);
+let panel;
+if (mode === 'locked') panel = `<div class="glass pad"><h3>How the threshold works</h3><ol class="small dim" style="padding-left:18px;margin:0 0 14px"><li>A <b>distinct creator</b> is a unique verified account, at least 7 days old, with at least one accepted creation.</li><li>Moderators exclude duplicate and sockpuppet accounts.</li><li>At 100, the author and admin are notified and creators opt in their pieces.</li><li>No creator’s work is ever minted without consent.</li></ol><div class="row"><div class="avs">${people.map(u => avatar(u, 34)).join('')}</div><span class="small dim">and ${Math.max(n - 12, 0)} more</span></div><a class="btn primary" style="margin-top:16px" href="#/studio?from=${slug}">Add your creation →</a></div>`;
+else if (mode === 'eligible') panel = `<div class="glass pad"><h3>Proposed collection</h3><p class="small dim">Each creator opts in. Edition size and price are set by the author.</p><div class="grid g2" style="gap:10px">${Array.from({ length: 6 }, (_, i) => { const u = CREATORS[i * 3], on = mintUI.optin[slug + i] !== false; return `<label class="optin"><input type="checkbox" data-on="mopt" data-i="${i}" ${on ? 'checked' : ''}><div style="width:54px;flex:none">${art(200 + i * 3, STYLE_KEYS[i % 6])}</div><div class="small"><b>${esc(user(u).name)}</b><br><span class="dim">${on ? 'Opted in' : 'Not included'}</span></div></label>`; }).join('')}</div>
+<div class="grid g2" style="gap:10px;margin-top:6px"><div><label class="f">Edition size</label><input value="100" aria-label="Edition size"></div><div><label class="f">Mint price (mock units)</label><input value="25" aria-label="Mint price"></div></div><button class="btn ember" style="margin-top:16px" data-act="mlaunch">Launch mint (author / admin action)</button></div>`;
+else panel = `<div class="glass pad"><h3>The collection</h3><div class="pieces">${Array.from({ length: 8 }, (_, i) => `<div class="piece">${art(300 + i * 5, STYLE_KEYS[i % 6])}<div class="m"><b>#0${10 + i}</b> · ${esc(user(CREATORS[i * 3]).name)}<br>owner @${CREATORS[(i * 5 + 2) % 30]}</div></div>`).join('')}</div>
+<h4 style="margin-top:22px">Secondary sales</h4><div class="tablewrap"><table class="t"><thead><tr><th>Piece</th><th>Transfer</th><th>Price</th><th>Royalty (7.5%)</th><th>When</th></tr></thead><tbody>${DATA.secondarySales.map(s => `<tr><td>${s[0]}</td><td class="small">${s[1]}</td><td class="mono">${s[2]}</td><td class="mono" style="color:var(--ember-t)">${num(+s[2] * .075)}</td><td class="mono dim">${fmtDate(s[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
+return `${banner}
+<div class="mintgrid"><div class="glass pad"><div class="row between" style="margin-bottom:10px"><b>Constellation of creators</b><span class="mono dim">${Math.min(n, 100)} / 100 stars lit</span></div><div class="constel" id="constel">${constSVG(a.seed, n, { newIdx })}</div>
+<div class="row" style="margin-top:14px"><button class="btn primary" data-act="madd" data-arg="1" ${n >= 100 ? 'disabled' : ''}>＋ Add a creator <span class="tiny">(demo)</span></button><button class="btn sm" data-act="madd" data-arg="10" ${n >= 100 ? 'disabled' : ''}>+10</button><button class="btn sm" data-act="mreset">Reset demo</button></div></div>
+<div class="glass pad bigring"><div>${ring(Math.min(n, 100), 170, n + ' of 100 creators', { still: true, sw: 12, text: n, fs: 46 })}</div><div><b style="font:600 1.3rem var(--f-head)">${n} of 100 creators</b><div class="small dim">${mode === 'locked' ? (100 - n) + ' to go' : 'Threshold reached'}</div></div><div class="bar ember" style="width:100%"><i style="width:${Math.min(n, 100)}%"></i></div></div></div>
+<div style="margin-top:24px">${panel}</div>`;
+}
+function mintRender(newIdx) { const b = $('#mintbody'); if (b) b.innerHTML = mintBody(mintUI.slug, newIdx); $$('#mintseg button').forEach(x => x.classList.toggle('on', x.dataset.arg === modeOf(mintUI.slug))); }
+const modeOf = slug => { const m = state.mint[slug]; return m.minted ? 'minted' : (m.count >= 100 ? 'eligible' : 'locked'); };
+function celebrate(slug) {
+const act = () => { const c = $('#constel'), r = c ? c.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 }; burst(r.left + r.width / 2, r.top + r.height / 2); setTimeout(() => burst(innerWidth / 2, innerHeight / 3), 350); };
+act(); toast(`<span style="font-size:1.6rem">🎉</span><div><b>100 creators!</b><span class="small dim">${esc(artOf(slug).title)} is now mint-eligible. The constellation is complete.</span></div>`, 'badge', 6500); setTimeout(() => earn('centurion'), 900);
+}
+ROUTES.mint = (parts) => {
+const slug = artOf(parts[0] || '') ? parts[0] : 'the-lantern-and-the-loom'; mintUI.slug = slug;
+return { title: 'Mint', html: `<div class="wrap"><div class="page-head"><span class="eyebrow">Mint status</span><h1 style="font-size:clamp(2rem,5vw,3.4rem)">The 100-creator threshold</h1><p class="lead">A work becomes mint-eligible only when a hundred distinct creators have added to it. Watch the constellation complete.</p></div>
+<div class="row between" style="margin-bottom:20px"><div class="row"><label class="sr" for="mwork">Work</label><select id="mwork" data-on="mwork" style="width:auto;min-width:240px">${DATA.articles.map(x => `<option value="${x.slug}" ${x.slug === slug ? 'selected' : ''}>${esc(x.title)} (${state.mint[x.slug].count})</option>`).join('')}</select></div>
+<div class="row"><span class="small dim">Demo state</span><div class="seg" id="mintseg" role="group" aria-label="Demo state">${['locked', 'eligible', 'minted'].map(s => `<button data-act="mset" data-arg="${s}" class="${modeOf(slug) === s ? 'on' : ''}">${s.charAt(0).toUpperCase() + s.slice(1)}</button>`).join('')}</div></div></div>
+<div id="mintbody">${mintBody(slug)}</div>
+<section class="section"><div class="section-head"><div><span class="eyebrow">Tokenization & royalties</span><h2>Who shares in what is made</h2></div><p>Default split on minted collections, configurable per work. Sparks are platform points; the NFT side is simulated.</p></div>
+<div class="grid g2" id="roygrid" style="align-items:start"><div class="glass pad">${donut(DATA.royalty)}<ul class="legend-r">${DATA.royalty.map(x => `<li><span><span class="sw" style="background:${x.color}"></span>${x.label}</span><b class="mono">${x.pct}%</b></li>`).join('')}</ul><div class="callout" style="margin-top:16px"><b>7.5% secondary royalty</b> on every resale, distributed by the same 50 / 25 / 15 / 10 split.</div></div>
+<div class="glass pad"><h3>Try a resale</h3><label class="f" for="saleinp" style="margin-top:0">Secondary sale price (mock units)</label><input id="saleinp" type="number" min="0" step="10" value="${mintUI.sale}" data-on="sale"><div id="salecalc" style="margin-top:14px">${saleCalc(mintUI.sale)}</div><p class="tiny dim" style="margin:14px 0 0">Legal note: tokens, NFTs, and royalty payouts can trigger securities, tax, and consumer-protection rules. This prototype simulates everything with mock data.</p></div></div></section></div>`,
+after() { const rg = () => { const g = $('#roygrid'); if (g) g.style.gridTemplateColumns = innerWidth < 820 ? '1fr' : ''; }; rg(); addEventListener('resize', rg); state.cleanup.push(() => removeEventListener('resize', rg)); } };
+};
+
+/* ===================== WALLET / PROFILE ===================== */
+const wal = { tab: 'sparks' };
+function walBody() {
+if (wal.tab === 'sparks') { const tx = (state.tx || []).concat(DATA.sparkTx);
+return `<div class="grid g2" style="align-items:start" id="walgrid"><div class="glass pad"><h3>Sparks history</h3>${tx.map(t => `<div class="tx"><div><div>${esc(t[1])}</div><div class="mono dim">${fmtCT(t[2])}</div></div><span class="amt ${String(t[0]).startsWith('-') ? 'neg' : 'pos'}">${String(t[0]).replace('-', '−')}</span></div>`).join('')}</div>
+<div class="grid" style="gap:20px"><div class="glass pad"><h3>Earn Sparks</h3>${DATA.earnRules.map(r => `<div class="tx"><span>${r[0]}</span><span class="amt pos">${r[1]}</span></div>`).join('')}</div><div class="glass pad"><h3>Spend Sparks</h3>${DATA.spendRules.map(r => `<div class="tx"><span>${r[0]}</span><span class="amt neg">${r[1]}</span></div>`).join('')}<p class="tiny dim" style="margin:12px 0 0">Sparks are off-chain points in this prototype. Tradable tokens need legal review.</p></div></div></div>`; }
+if (wal.tab === 'collection') return `<div class="glass pad"><h3>NFTs owned and created</h3><p class="small dim">From “The Glass Orchard” (minted, 104 creators). Mock holdings.</p><div class="pieces">${Array.from({ length: 4 }, (_, i) => `<div class="piece">${art(300 + i * 5, STYLE_KEYS[i % 6])}<div class="m"><b>Orchard #0${10 + i}</b><br>${i < 2 ? 'Created by you' : 'Collected'} · edition of 100</div></div>`).join('')}</div></div>`;
+if (wal.tab === 'royalties') { const max = Math.max(...DATA.royaltyHistory.map(x => +x[1]));
+return `<div class="grid g2" style="align-items:start" id="walgrid"><div class="glass pad"><h3>Royalty earnings by month</h3><div class="bars">${DATA.royaltyHistory.map(x => `<div><i style="height:${Math.round(+x[1] / max * 100)}%" title="${x[1]} mock units"></i><span>${x[0]}</span></div>`).join('')}</div><p class="small dim" style="margin:12px 0 0">Total: <b>${DATA.royaltyHistory.reduce((s, x) => s + +x[1], 0)}</b> mock units</p></div>
+<div class="glass pad"><h3>By work</h3><div class="tablewrap"><table class="t"><thead><tr><th>Work</th><th>Your role</th><th>Share</th></tr></thead><tbody><tr><td>The Glass Orchard</td><td>Creator</td><td class="mono">50%</td></tr><tr><td>The Glass Orchard</td><td>Community pool</td><td class="mono">15% ÷ 104</td></tr><tr><td>Salt and Starlight</td><td>Pending (98 / 100)</td><td class="mono">—</td></tr></tbody></table></div><div class="callout" style="margin-top:16px">Payout: custodial or user-connected wallet is an open decision. Address shown: <span class="mono">${ME.wallet}</span></div></div></div>`; }
+return `<div class="grid g2" style="align-items:start" id="walgrid"><div class="glass pad"><h3>Profile stats</h3>${[['Contributions', 12], ['Works contributed to', 4], ['Threshold assists', 1], ['Featured pieces', 1], ['Joined', fmtDate(ME.joined)]].map(r => `<div class="tx"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<p class="small dim" style="margin:12px 0 0">Links: Instagram · Shopify store · X (mock)</p></div><div class="glass pad"><h3>Pinned badges</h3><div class="row" style="justify-content:space-around">${ME.pinned.map(id => `<div style="text-align:center">${gem(badgeById(id))}<b class="small">${badgeById(id).name}</b></div>`).join('')}</div></div></div>`;
+}
+function walRender() { const b = $('#walbody'); if (b) { b.innerHTML = walBody(); const g = $('#walgrid'); if (g && innerWidth < 820) g.style.gridTemplateColumns = '1fr'; } $$('#waltabs button').forEach(x => x.classList.toggle('on', x.dataset.arg === wal.tab)); }
+ROUTES.wallet = () => ({ title: 'Wallet', html: `<div class="wrap" style="padding-top:36px"><div class="glass profile-head">${avatar('you', 84)}<div style="flex:1;min-width:200px"><span class="eyebrow" style="margin:0">Profile & wallet</span><h1 style="font-size:2rem;margin:4px 0">${esc(ME.name)}</h1><div class="meta"><span>@you</span><span class="pill aurora">Creator</span><span class="pill rose">Founding Creator</span><span class="mono">${ME.wallet}</span></div></div><div style="text-align:right"><div class="dim small">Sparks balance</div><div class="balance">✦ <span id="walbal">${fmt(state.sparks)}</span></div></div></div>
+<div class="tabs" id="waltabs" style="margin-top:24px">${[['sparks', 'Sparks'], ['collection', 'Collection'], ['royalties', 'Royalties'], ['profile', 'Profile']].map(t => `<button data-act="wtab" data-arg="${t[0]}" class="${wal.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="walbody">${walBody()}</div></div>`, after() { const rg = () => { const g = $('#walgrid'); if (g) g.style.gridTemplateColumns = innerWidth < 820 ? '1fr' : ''; }; rg(); addEventListener('resize', rg); state.cleanup.push(() => removeEventListener('resize', rg)); } });
+
+/* ===================== actions + boot ===================== */
+function toggleChat() { const c = $('#chat'), l = $('#artlayout'); if (!c) return; if (innerWidth <= 1100) c.classList.toggle('open'); else l.classList.toggle('chat-closed'); updateFab(); }
+function updateFab() { const f = $('#fab'), c = $('#chat'), l = $('#artlayout'); if (!f) return; let show = false; if (c && l) show = innerWidth <= 1100 ? !c.classList.contains('open') : l.classList.contains('chat-closed'); f.style.display = show ? 'inline-flex' : 'none'; }
+function curThread() { const p = parseHash().parts; return DATA.threads.find(x => x[0] === p[1] && x[1] === p[2]); }
+function refreshPosts() { const t = curThread(), b = $('#posts'); if (t && b) b.innerHTML = postsOf(t).map((p, i) => postHTML(t, p, i)).join(''); }
+function setTheme(t) { state.theme = t; document.documentElement.dataset.theme = t; const b = $('#themebtn'); if (b) { b.textContent = t === 'day' ? '☀' : '☾'; b.setAttribute('aria-pressed', t === 'day'); } try { localStorage.setItem('site-theme', t); } catch (e) { } window.__redrawBG && window.__redrawBG(); }
+const ACTIONS = {
+theme: () => { setTheme(state.theme === 'day' ? 'night' : 'day'); toast(state.theme === 'day' ? '☀ <div><b>Daybreak</b><span class="small dim">The light theme is on.</span></div>' : '☾ <div><b>Night</b><span class="small dim">Back under the stars.</span></div>', '', 1800); },
+menu: () => $('#mainnav').classList.toggle('open'),
+chat: toggleChat,
+libstatus: a => { lib.status = a; libRefresh(); }, libview: a => { lib.view = a; libRefresh(); },
+ver: a => { clearInterval(AV.playing); AV.playing = null; const pb = $('#playbtn'); if (pb) pb.textContent = '▶ Play the evolution'; setVersion(+a); },
+diff: () => { AV.diff = !AV.diff; setVersion(AV.v); },
+copylink: () => { const url = location.href; try { navigator.clipboard && navigator.clipboard.writeText(url); } catch (e) { } toast('🔗 <div><b>Permalink copied</b><span class="small mono dim">?v=' + AV.v + '</span></div>', '', 2200); },
+cite: a => { const [n, p] = a.split(':').map(Number); if (innerWidth <= 1100) $('#chat').classList.remove('open'); updateFab(); setVersion(n, { p }); },
+ask: a => { sendChat(a); },
+askSel: () => { const t = state.sel; $('#askpop').style.display = 'none'; if (innerWidth <= 1100) $('#chat').classList.add('open'); else $('#artlayout').classList.remove('chat-closed'); updateFab(); if (t) sendChat('Tell me about this selected passage: “' + t.slice(0, 220) + '”'); try { getSelection().removeAllRanges(); } catch (e) { } },
+play: () => { const b = $('#playbtn'); if (AV.playing) { clearInterval(AV.playing); AV.playing = null; b.textContent = '▶ Play the evolution'; return; } AV.diff = true; setVersion(1); b.textContent = '❚❚ Pause'; $('#reader').scrollIntoView({ block: 'start', behavior: 'smooth' });
+AV.playing = setInterval(() => { if (AV.v >= VERS.length) { clearInterval(AV.playing); AV.playing = null; b.textContent = '▶ Play the evolution'; return; } setVersion(AV.v + 1); }, REDUCED.matches ? 900 : 2200); },
+stab: a => { studio.tab = a; studioRender(); }, sstyle: a => { studio.style = a; studioRender(); }, sstyle2: a => { studio.style = a; studio.sel = -1; studioRender(); },
+sgen: () => { if (!studio.prompt.trim()) studio.prompt = 'A lantern lighting only three steps of the road'; studio.busy = true; studio.sel = -1; studioRender();
+setTimeout(() => { const h = hash(studio.prompt + studio.style); studio.results = [0, 1, 2, 3].map(i => ({ seed: (h % 997) + i * 31, style: styleKey(studio.style) })); studio.busy = false; studio.sel = 0; studioRender(); toast('✧ <div><b>Four variations ready</b><span class="small dim">Pick one, animate it, or submit it.</span></div>', '', 2600); }, REDUCED.matches ? 100 : 1300); },
+spick: a => { studio.sel = +a; studioRender(); }, ssubmit: () => submitCreation('image'), sanim: () => { studio.tab = 'anim'; studioRender(); },
+smotion: a => { studio.motion = a; studioRender(); }, sdur: a => { studio.dur = +a; studioRender(); }, sloop: () => { studio.loop = !studio.loop; studioRender(); },
+sreplay: () => { $('#stagewrap').innerHTML = stageHTML(); }, ssubmitanim: () => submitCreation('animation'), swall: a => { studio.wf = a; studioRender(); },
+joincollab: a => toast('🤝 <div><b>Request sent (mock)</b><span class="small dim">You joined “' + esc(a) + '”.</span></div>'),
+react: a => { const k = a; reacts[k] = !reacts[k]; refreshPosts(); },
+inspire: a => toast('✦ <div><b>Marked as inspiration (mock)</b><span class="small dim">' + esc(a) + ' earns an inspiration credit and the Muse badge when the next version publishes. Author and moderators only in the real site.</span></div>', '', 5600),
+quote: (a, el) => { const b = $('#replybox'), body = el.closest('.post').querySelector('.body').textContent; if (b) { b.value = '❝ ' + body.slice(0, 140) + '… ❞\n\n'; b.focus(); } },
+postreply: a => { const b = $('#replybox'), v = b.value.trim(); if (!v) return toast('Write a reply first.', '', 1800); (replies[a] = replies[a] || []).push({ by: 'you', body: v, ts: new Date().toISOString(), r: { spark: 0, lantern: 0, star: 0 } }); b.value = ''; refreshPosts(); addSparks(5, 'Forum reply posted'); },
+newthread: () => toast('✍ <div><b>Thread composer (mock)</b><span class="small dim">The real site opens a rich-text editor here.</span></div>'),
+btier: a => { bf.tier = a; $('#badgegrid').innerHTML = badgeGrid(); $$('[data-act=btier]').forEach(b => b.classList.toggle('on', b.dataset.arg === a)); },
+bst: a => { bf.st = a; $('#badgegrid').innerHTML = badgeGrid(); $$('[data-act=bst]').forEach(b => b.classList.toggle('on', b.dataset.arg === a)); },
+simach: () => { const id = ['collaborator', 'guidingstar', 'storyteller', 'muse', 'featured', 'pioneer'].find(i => !state.earned.has(i)); if (!id) return toast('✦ <div><b>All simulable badges earned</b><span class="small dim">Centurion unlocks only by being the 100th creator. Try the Mint page.</span></div>', '', 4200); earn(id); $('#badgegrid').innerHTML = badgeGrid(); const ec = $('#earncount'); if (ec) ec.textContent = state.earned.size; addSparks(20); },
+mset: a => { const m = state.mint[mintUI.slug]; if (a === 'locked') { m.minted = false; m.count = m.orig < 100 ? m.orig : 63; } else if (a === 'eligible') { m.minted = false; m.count = Math.max(100, m.count); } else { m.minted = true; m.count = Math.max(100, m.count); } mintRender(); },
+madd: a => { const m = state.mint[mintUI.slug], prev = m.count; if (prev >= 100) return; m.count = Math.min(100, prev + +a); mintRender(m.count - 1); if (m.count >= 100) celebrate(mintUI.slug); },
+mreset: () => { const m = state.mint[mintUI.slug]; m.count = m.orig; m.minted = !!artOf(mintUI.slug).minted; mintRender(); },
+mlaunch: () => { state.mint[mintUI.slug].minted = true; mintRender(); burst(innerWidth / 2, innerHeight / 2.5); toast('💎 <div><b>Mint launched (simulated)</b><span class="small dim">No blockchain was touched.</span></div>'); },
+wtab: a => { wal.tab = a; walRender(); }
+};
+const INPUTS = {
+libq: el => { lib.q = el.value; libRefresh(); }, libsort: el => { lib.sort = el.value; libRefresh(); },
+sprompt: el => { studio.prompt = el.value; },
+sart: el => { studio.art = el.value; studio.ver = Math.min(studio.ver, artOf(el.value).v); studio.pass = 0; studioRender(); },
+sver: el => { studio.ver = +el.value; studio.pass = 0; studioRender(); }, spass: el => { studio.pass = +el.value; }, sratio: el => { studio.ratio = el.value; }, shuman: el => { studio.human = el.checked; },
+mwork: el => { location.hash = '#/mint/' + el.value; },
+sale: el => { mintUI.sale = Math.max(0, +el.value || 0); $('#salecalc').innerHTML = saleCalc(mintUI.sale); },
+mopt: el => { mintUI.optin[mintUI.slug + el.dataset.i] = el.checked; const d = el.closest('label').querySelector('.dim'); if (d) d.textContent = el.checked ? 'Opted in' : 'Not included'; }
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACTIONS[el.dataset.act]; if (f) { if (el.tagName === 'A') e.preventDefault(); f(el.dataset.arg, el, e); } });
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const t = e.target, f = t.dataset && INPUTS[t.dataset.on]; if (!f) return; const isText = t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && /^(text|number|search)$/.test(t.type || 'text')); if ((ev === 'input') === isText) f(t, e); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const c = $('#chat'); if (c && c.classList.contains('open')) { c.classList.remove('open'); updateFab(); } } });
+addEventListener('resize', updateFab);
+(function boot() {
+let t = 'night'; try { t = localStorage.getItem('site-theme') || 'night'; } catch (e) { } setTheme(t === 'day' ? 'day' : 'night');
+updateSparkPill(); initBG(); addEventListener('hashchange', () => route());
+if (!location.hash || location.hash === '#') { try { history.replaceState(null, '', '#/home'); } catch (e) { location.hash = '#/home'; } } route();
+})();
+</script>
+</body>
+</html>
